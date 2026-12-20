@@ -334,3 +334,47 @@ test('dialog-guard suppresses anti-adblock confirm/alert prompts without blockin
     ['alert', 'Saved successfully.'],
   ]);
 });
+
+test('wikipedia shell mounts structurally even when Fandom renames page wrapper, header, and rail classes', () => {
+  const dom = createSandboxDom(
+    `<!DOCTYPE html>
+    <html>
+    <head><title>Solitude | Elder Scrolls | Fandom</title></head>
+    <body>
+      <header class="renamed-sticky-nav">Sticky Nav</header>
+      <div class="renamed-outer">
+        <div class="renamed-page-grid">
+          <main class="renamed-article-main">
+            <header class="renamed-title-bar">
+              <h1 id="firstHeading">Solitude</h1>
+            </header>
+            <div id="mw-content-text">
+              <div class="mw-parser-output">
+                <p>Capital city of Skyrim.</p>
+                <h2><span class="mw-headline" id="Overview">Overview</span></h2>
+                <p>Built on a natural stone arch.</p>
+                <h2><span class="mw-headline" id="History">History</span></h2>
+                <p>Seat of the High King.</p>
+              </div>
+            </div>
+          </main>
+          <aside class="renamed-right-rail">Sidebar Ads</aside>
+        </div>
+      </div>
+      <footer class="renamed-global-footer">Footer</footer>
+    </body>
+    </html>`,
+    'https://elderscrolls.fandom.com/wiki/Solitude',
+  );
+  const { document, location, FixFandomShell, FixFandomState } = dom.window;
+
+  assert.equal(FixFandomShell.mount({ doc: document, location, stateHelper: FixFandomState }), true);
+  assert.ok(document.querySelector('.renamed-page-grid.ff-layout-container'));
+  assert.ok(document.querySelector('.renamed-article-main.ff-main-column'));
+  assert.equal(document.querySelector('.renamed-title-bar').getAttribute('data-ff-orig-header'), '1');
+  assert.ok(document.querySelector('#ff-toc-sidebar'));
+
+  FixFandomShell.unmount(document);
+  assert.equal(document.querySelector('[data-ff-orig-header="1"]'), null);
+  assert.equal(document.querySelector('[data-ff-ancestor="1"]'), null);
+});

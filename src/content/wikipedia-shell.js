@@ -7,6 +7,7 @@
   let injectedNodes = [];
   let layoutParentEl = null;
   let mainContainerEl = null;
+  let origHeaderEl = null;
   let ancestorEls = [];
 
   function cleanText(text) {
@@ -19,13 +20,15 @@
       doc.querySelector('.mw-parser-output') ||
       doc.querySelector('#mw-content-text') ||
       doc.querySelector('#WikiaArticle') ||
+      doc.querySelector('main [role="main"]') ||
       null
     );
   }
 
-  function getMainContainer(doc) {
+  function getMainContainer(doc, articleRoot) {
     return (
       doc.querySelector('main.page__main') ||
+      articleRoot?.closest?.('main') ||
       doc.querySelector('#content') ||
       doc.querySelector('.page-content') ||
       doc.querySelector('#mw-content-text')?.parentElement ||
@@ -389,9 +392,21 @@
     if (!doc || !doc.body || mounted) return false;
 
     const articleRoot = getArticleRoot(doc);
-    const mainContainer = getMainContainer(doc);
+    const mainContainer = getMainContainer(doc, articleRoot);
     if (!articleRoot || !mainContainer) {
       return false;
+    }
+
+    // Mark the original article title header structurally so it hides even if .page-header is renamed
+    const origHeading =
+      mainContainer.querySelector('#firstHeading, h1.page-header__title, .page-header__title');
+    if (origHeading) {
+      const candidateHeader =
+        origHeading.closest('.page-header, header') || origHeading;
+      if (candidateHeader && candidateHeader !== mainContainer && !candidateHeader.contains(articleRoot)) {
+        origHeaderEl = candidateHeader;
+        origHeaderEl.setAttribute('data-ff-orig-header', '1');
+      }
     }
 
     const meta = extractWikiMeta(doc, loc, stateHelper);
@@ -467,12 +482,14 @@
     injectedNodes = [];
     layoutParentEl?.classList?.remove('ff-layout-container');
     mainContainerEl?.classList?.remove('ff-main-column');
+    origHeaderEl?.removeAttribute('data-ff-orig-header');
     for (const el of ancestorEls) {
       el.removeAttribute('data-ff-ancestor');
     }
     ancestorEls = [];
     layoutParentEl = null;
     mainContainerEl = null;
+    origHeaderEl = null;
     if (doc?.documentElement) {
       doc.documentElement.removeAttribute('data-ff-has-toc');
       doc.documentElement.removeAttribute('data-ff-mounted');

@@ -112,7 +112,8 @@ html[data-fixfandom="active"] [data-testid*="age-gate"] {
 }
 
 /* Hide Fandom's original page header once Wikipedia shell mounts its replacement */
-html[data-fixfandom="active"][data-ff-mounted="1"] .page-header {
+html[data-fixfandom="active"][data-ff-mounted="1"] .page-header,
+html[data-fixfandom="active"][data-ff-mounted="1"] [data-ff-orig-header="1"] {
   display: none !important;
 }
 
@@ -172,8 +173,17 @@ html[data-fixfandom="active"] .main-container {
   border: 0 !important;
 }
 
-/* Collapse Fandom top spacers/UAP wrappers inside .main-container and .resizable-container
-   (Avoids hiding unknown direct children of <body> so anti-adblock canaries aren't tripped) */
+/* Structural resilience: hide renamed sidebars/rails inside .ff-layout-container and
+   top-level HTML5 nav/header/footer landmarks outside Boring Wiki
+   (Does NOT hide unknown <div> children of <body> so anti-adblock canaries aren't tripped) */
+html[data-fixfandom="active"][data-ff-mounted="1"] .ff-layout-container > :not(#ff-toc-sidebar):not(.ff-main-column),
+html[data-fixfandom="active"][data-ff-mounted="1"] body > nav:not(#ff-toc-sidebar),
+html[data-fixfandom="active"][data-ff-mounted="1"] body > header:not(#ff-header),
+html[data-fixfandom="active"][data-ff-mounted="1"] body > footer {
+  display: none !important;
+}
+
+/* Collapse Fandom top spacers/UAP wrappers inside .main-container and .resizable-container */
 html[data-fixfandom="active"][data-ff-mounted="1"] [data-ff-ancestor="1"]:not(.ff-layout-container) > :not([data-ff-ancestor="1"]):not(.ff-layout-container) {
   display: none !important;
 }
