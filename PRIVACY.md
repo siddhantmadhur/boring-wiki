@@ -1,4 +1,4 @@
-# Privacy Policy — Boring Wiki
+# Privacy Policy for Boring Wiki
 
 **Effective Date:** December 19, 2026  
 **Developer:** Siddhant Madhur  
@@ -6,39 +6,35 @@
 **Website:** https://smadhur.dev  
 **Source Code:** https://github.com/siddhantmadhur/boring-wiki
 
-## Overview
+## Summary
 
-**Boring Wiki** is a browser extension for Chrome and Firefox that removes ads, popups, autoplay video players, and layout clutter from `*.fandom.com` wiki pages and restyles them into a minimal, encyclopedic reading view.
+Boring Wiki does not collect, sell, or transmit personal data, browsing history, or analytics. Everything runs locally in your browser.
 
-**Boring Wiki does not collect, store externally, sell, or transmit any personal data, browsing history, or telemetry.**
+## Local Storage
 
-## What Data Is Stored (Locally Only)
+Boring Wiki uses `storage.local` on your device to save three settings:
 
-Boring Wiki uses your browser's built-in `storage.local` API strictly on your own device to remember your preferences:
+- `enabled`: whether the extension is turned on or paused
+- `theme`: your chosen theme (`light`, `auto`, or `dark`)
+- `disabledWikis`: any `*.fandom.com` subdomains where you turned the extension off
 
-- Whether Boring Wiki is globally enabled or paused (`enabled`)
-- Your selected appearance theme (`light`, `auto`, or `dark`)
-- Any specific `*.fandom.com` subdomains you chose to bypass (`disabledWikis`)
+It also caches your enabled state and theme in `sessionStorage` on visited `*.fandom.com` pages so pages do not flash unstyled while loading. None of this data leaves your browser.
 
-A temporary per-tab `sessionStorage` cache of your enabled/theme state is also stored locally on visited `*.fandom.com` origins solely to prevent visual flicker when loading pages.
+## Permissions
 
-This data **never leaves your browser** and is never transmitted to the developer or any third party.
+- **`storage`**: Saves the three local preferences listed above.
+- **`declarativeNetRequest`**: Blocks ad, tracker, and autoplay video requests on `*.fandom.com` using static rules bundled with the extension, plus local allow rules when you bypass a specific wiki.
+- **`activeTab`**: Reads the current tab's hostname when you click the toolbar icon so the popup can show a toggle for that wiki.
+- **Host access (`*://*.fandom.com/*`)**: Applies the stylesheet and layout cleanup on `*.fandom.com` pages. Boring Wiki does not run on any other site.
 
-## Permissions Used
+## Third-Party Services
 
-- **`storage`**: Saves your local preferences (`enabled`, `theme`, `disabledWikis`) on your device.
-- **`declarativeNetRequest`**: Blocks known ad, tracker, autoplay video, and popup network requests strictly on `*.fandom.com` pages using local static and dynamic rules inside your browser. No URLs or request metadata are sent externally.
-- **`activeTab`**: Checks the hostname of the currently active tab *only when you open the toolbar popup* so you can toggle per-wiki bypass for the Fandom wiki you are viewing.
-- **Host access (`*://*.fandom.com/*`)**: Applies the clean layout, removes clutter and popups, and repairs text contrast on `*.fandom.com` wiki pages. Boring Wiki does not run on any other websites.
+Boring Wiki does not load remote scripts, trackers, or third-party analytics.
 
-## Third-Party Services & Analytics
+## Updates
 
-Boring Wiki does not include analytics, crash reporters, tracking pixels, external scripts, or remote code of any kind.
-
-## Changes to This Policy
-
-If this privacy policy changes in a future version, the updated policy will be published at this URL with a revised effective date.
+Any future changes to this policy will be posted at this URL with an updated effective date.
 
 ## Contact
 
-If you have questions or privacy concerns, please email **support@smadhur.dev** or open an issue at https://github.com/siddhantmadhur/boring-wiki/issues.
+Questions or issues: email **support@smadhur.dev** or open an issue at https://github.com/siddhantmadhur/boring-wiki/issues.

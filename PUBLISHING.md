@@ -1,194 +1,180 @@
-# Publishing Guide — Boring Wiki (Chrome Web Store & Firefox AMO)
+# Publishing Guide for Boring Wiki
 
-This guide lists every piece of account info, copy-paste store text, permission justification, and file you need to publish **Boring Wiki** to both the **Chrome Web Store** and **Firefox Add-ons (AMO)**.
+Account details, store copy, permission justifications, and upload steps for the Chrome Web Store and Firefox Add-ons (AMO).
 
----
+## 1. Before Submitting
 
-## 1. Before You Submit (One-Time Setup)
-
-### Push the repo first
-Make sure `PRIVACY.md`, `LICENSE`, and your latest code are pushed to `main` on GitHub so the public URLs below return HTTP 200 when reviewers click them:
+Push `PRIVACY.md`, `LICENSE`, and your latest changes to `main` so these URLs are live:
 
 - **Privacy Policy URL:** `https://github.com/siddhantmadhur/boring-wiki/blob/main/PRIVACY.md`
 - **Support URL:** `https://github.com/siddhantmadhur/boring-wiki/issues`
 - **Homepage URL:** `https://smadhur.dev`
-- **Source Code URL:** `https://github.com/siddhantmadhur/boring-wiki`
+- **Source Code:** `https://github.com/siddhantmadhur/boring-wiki`
 
-### Rebuild fresh packages
+Build fresh packages:
+
 ```bash
 npm test && npm run package
 ```
-This outputs:
-- Chrome package: `dist/boring-wiki-chrome.zip`
-- Firefox package: `dist/boring-wiki-firefox.xpi`
 
-### Info you will need during account registration
+Outputs:
+- Chrome: `dist/boring-wiki-chrome.zip`
+- Firefox: `dist/boring-wiki-firefox.xpi`
 
-| Field | Value to Enter | Notes |
+### Developer Account Details
+
+| Field | Value | Notes |
 | --- | --- | --- |
-| **Developer / Publisher Name** | `Siddhant Madhur` | Shown publicly on both stores |
-| **Public Developer / Support Email** | `support@smadhur.dev` | Shown publicly; must pass email verification link |
-| **Chrome Web Store Fee** | `$5 USD` (one-time) | Requires a Google account with **2-Step Verification** enabled |
+| **Developer Name** | `Siddhant Madhur` | Shown publicly on both stores |
+| **Support Email** | `support@smadhur.dev` | Publicly listed; click the verification link sent to your inbox |
+| **Chrome Web Store Fee** | `$5 USD` (one-time) | Requires a Google account with 2-Step Verification enabled |
 | **Firefox AMO Fee** | Free | Uses a Mozilla account (`accounts.firefox.com`) |
-| **EU DSA Trader Status** | **Non-trader** (free, non-commercial) | Since Boring Wiki is free with no monetization, you do **not** need to display a street address or phone number |
-| **License** | `MIT License` | Matches `LICENSE` in repo |
-| **Firefox Add-on ID** | `boring-wiki@smadhur.dev` | Already configured in `manifests/manifest.firefox.json` |
+| **EU DSA Trader Status** | Non-trader | Free, non-commercial extension (no street address or phone number required) |
+| **License** | MIT | Matches `LICENSE` in the repo |
+| **Firefox Add-on ID** | `boring-wiki@smadhur.dev` | Set in `manifests/manifest.firefox.json` |
 
 ---
 
-## 2. Shared Store Listing Copy (Copy & Paste)
+## 2. Store Listing Copy
 
 ### Name
 ```text
 Boring Wiki
 ```
 
-### Short Description / Summary (Chrome ≤ 132 chars, Firefox ≤ 250 chars)
+### Short Description / Summary (106 chars; Chrome limit 132, Firefox limit 250)
 ```text
-Read *.fandom.com wikis like Wikipedia — strips ads, popups, autoplay videos, and clutter into a clean, minimal reading view.
+Makes *.fandom.com wikis look like Wikipedia. Strips ads, popups, autoplay videos, sidebars, and clutter.
 ```
-*(125 characters)*
 
 ### Detailed Description
 ```text
-Boring Wiki turns cluttered *.fandom.com wiki pages into a calm, distraction-free, Wikipedia-style reading experience.
+Fandom wikis have great information, buried under ads, autoplay videos, sidebars, and sign-in popups. Boring Wiki strips all of that out and restyles *.fandom.com pages to look and read like Wikipedia.
 
-What it removes:
-• Banner ads, right-rail widgets, and sticky promotional bars
-• Autoplay video players (JWPlayer / Connatix) and fan-feed footers
-• Sign-in modals, age/personalization overlays, and scroll-locking popups
-• Network requests to ad exchanges, video players, and trackers (strictly scoped to fandom.com)
+What gets removed:
+- Top banners, right-hand sidebars, sticky headers, and footer feeds
+- Autoplay video players (JWPlayer, Connatix)
+- Sign-in prompts, age gates, and scroll-locking overlays
+- Ad and tracker requests on fandom.com
 
-What it adds:
-• Clean, centered Wikipedia-inspired typography and layout
-• Sticky left Table of Contents sidebar with active-section scroll tracking
-• Minimal top header with instant wiki search (press "/" to focus), Main page, and Random links
-• Light mode by default (compatible with custom wiki colors), plus Auto and Dark themes in the popup
-• Automatic WCAG contrast repair so hardcoded dark cards and custom wiki colors stay readable
-• Preserves interactive wiki features like infoboxes, tables, collapsibles, tabbers, and image lightboxes
-• One-click global toggle, per-wiki bypass, and automatic bypass on article edit and login pages
+What stays and gets cleaned up:
+- Centered article layout with Wikipedia-style typography, infoboxes, tables, and categories
+- Sticky left table of contents on desktop with active section highlighting
+- Top search bar for the current wiki (press "/" to focus), plus Main page and Random links
+- Light theme by default to match custom wiki text colors, with Auto and Dark options in the popup
+- Automatic contrast fixes for hardcoded dark boxes and custom wiki styling
+- Interactive wiki elements (tabbers, collapsibles, sortable tables, image lightboxes) keep working
+- Global on/off switch, per-wiki disable toggle, and automatic bypass on article edit and login pages
 
 Privacy:
-Boring Wiki collects zero data, uses no analytics or remote code, and stores your preferences strictly locally in your browser.
+Boring Wiki collects no data and loads no remote code. Preferences stay in local browser storage.
 
-Open source (MIT): https://github.com/siddhantmadhur/boring-wiki
+Source code (MIT): https://github.com/siddhantmadhur/boring-wiki
 
-Disclaimer: Boring Wiki is an independent, unofficial extension and is not affiliated with or endorsed by Fandom, Inc. or the Wikimedia Foundation.
+Note: Boring Wiki is an independent project and is not affiliated with Fandom, Inc. or the Wikimedia Foundation.
 ```
 
-### Categories & Language
-- **Chrome Web Store Category:** `Workflow & Planning` (or `Productivity` / `Accessibility`)
-- **Firefox AMO Categories:** `Appearance` and `Privacy & Security` (or `Feeds, News & Blogging`)
+### Categories
+- **Chrome Web Store:** `Workflow & Planning` (or `Productivity`)
+- **Firefox AMO:** `Appearance`, `Games & Entertainment`, `Privacy & Security`
 - **Language:** `English`
 
-### Visual Assets (in `store-assets/`)
-- **Store Icon (`128×128`):** `src/icons/icon128.png`
-- **Screenshots (`1280×800`, 24-bit opaque PNG):**
-  1. `store-assets/screenshot-1-light.png` — Clean Wikipedia Light view
-  2. `store-assets/screenshot-2-before-after.png` — Before vs. After comparison
-  3. `store-assets/screenshot-3-dark-popup.png` — Dark mode + Toolbar popup controls
-- **Small Promo Tile (`440×280`, Chrome Web Store):**
+### Visual Assets
+- **Icon (`128x128`):** `src/icons/icon128.png`
+- **Screenshots (`1280x800`, 24-bit RGB PNG):**
+  1. `store-assets/screenshot-1-light.png`
+  2. `store-assets/screenshot-2-before-after.png`
+  3. `store-assets/screenshot-3-dark-popup.png`
+- **Small Promo Tile (`440x280`, Chrome Web Store):**
   - `store-assets/promo-small-440x280.png`
 
 ---
 
-## 3. Chrome Web Store Submission Steps
+## 3. Chrome Web Store Submission
 
-Go to: https://chrome.google.com/webstore/devconsole
+Dashboard: https://chrome.google.com/webstore/devconsole
 
-1. **Account Tab (first time only):**
-   - Pay the one-time $5 registration fee.
-   - Set **Publisher display name**: `Siddhant Madhur`
-   - Set **Contact email**: `support@smadhur.dev` and click the verification link sent to that inbox.
-   - Under **Trader declaration**, select **Non-trader** (free personal/open-source project).
-2. **Items → New Item:**
-   - Upload `dist/boring-wiki-chrome.zip`.
-3. **Store Listing Tab:**
-   - Paste the **Description** above, choose category & language (`English`).
-   - Upload `src/icons/icon128.png`, the three `1280×800` screenshots from `store-assets/`, and `store-assets/promo-small-440x280.png`.
+1. **Account tab (first time):**
+   - Pay the $5 one-time registration fee.
+   - Set **Publisher display name** to `Siddhant Madhur`.
+   - Set **Contact email** to `support@smadhur.dev` and confirm via the verification email.
+   - Under **Trader declaration**, choose **Non-trader**.
+2. **Items -> New Item:** Upload `dist/boring-wiki-chrome.zip`.
+3. **Store Listing tab:**
+   - Paste the description above, set category and language (`English`).
+   - Upload `src/icons/icon128.png`, the three `1280x800` screenshots, and `store-assets/promo-small-440x280.png`.
    - **Homepage URL:** `https://smadhur.dev`
    - **Support URL:** `https://github.com/siddhantmadhur/boring-wiki/issues`
-4. **Privacy Practices Tab (copy & paste each box):**
+4. **Privacy Practices tab:**
 
    - **Single Purpose Description:**
      ```text
-     Transforms *.fandom.com wiki pages into a minimal, Wikipedia-style reading view by removing ads, popups, autoplay videos, and layout clutter.
+     Restyles *.fandom.com wiki pages into a minimal Wikipedia-style reading layout by removing ads, popups, autoplay videos, and sidebars.
      ```
 
    - **`storage` Justification:**
      ```text
-     Used solely to save the user's local preferences (global enabled state, theme preference, and list of bypassed *.fandom.com wiki hostnames) via chrome.storage.local.
+     Stores local user settings (enabled state, theme choice, and bypassed *.fandom.com hostnames) in chrome.storage.local.
      ```
 
    - **`declarativeNetRequest` Justification:**
      ```text
-     Used to block ad exchanges, trackers, autoplay video scripts, and popup/gate scripts strictly on *.fandom.com initiator domains via local static rules, and to add dynamic allow rules when a user bypasses a specific wiki.
+     Blocks ad, tracker, and autoplay video requests on *.fandom.com via bundled static rules, and adds dynamic allow rules when a user disables the extension on a specific wiki.
      ```
 
    - **`activeTab` Justification:**
      ```text
-     Used only when the user clicks the extension toolbar icon to read the active tab's hostname so the popup can show a per-wiki enable/bypass toggle for the currently open *.fandom.com wiki.
+     Reads the active tab's hostname when the user opens the toolbar popup so the popup can offer a per-wiki toggle for the currently open *.fandom.com site.
      ```
 
    - **Host Permission (`*://*.fandom.com/*`) Justification:**
      ```text
-     Required to inject the Wikipedia-style reader stylesheets and DOM cleanup scripts on *.fandom.com pages and to scope declarativeNetRequest rules strictly to Fandom wikis. The extension does not access any non-Fandom websites.
+     Needed to inject stylesheets and DOM cleanup scripts on *.fandom.com pages and scope declarativeNetRequest rules to Fandom domains. The extension does not run on other websites.
      ```
 
-   - **Are you using remote code?**
-     - Select: **No, I am not using remote code.**
-
-   - **Data Usage Checkboxes:**
-     - Leave **all** data collection checkboxes **unchecked** (Boring Wiki collects zero user data).
-     - Check the **Limited Use certification** boxes confirming you do not sell or transfer user data.
-   - **Privacy Policy URL:**
+   - **Remote code:** Select **No, I am not using remote code.**
+   - **Data Usage:** Leave all data collection boxes unchecked, check the Limited Use certifications, and set **Privacy Policy URL** to:
      ```text
      https://github.com/siddhantmadhur/boring-wiki/blob/main/PRIVACY.md
      ```
 
-5. **Distribution & Test Instructions:**
-   - Visibility: **Public**, Free, All regions.
-   - **Notes / Test Instructions for Reviewers (optional but recommended):**
+5. **Distribution & Reviewer Notes:**
+   - Public, Free, All regions.
+   - **Reviewer instructions:**
      ```text
-     Visit any *.fandom.com wiki article (for example https://elderscrolls.fandom.com/wiki/Whiterun or https://starwars.fandom.com/wiki/Luke_Skywalker). The page will load in a clean Wikipedia-style layout with ads, side rails, autoplay videos, and sign-in popups removed. Click the Boring Wiki toolbar icon to test global enable/disable, per-wiki bypass, and Light/Auto/Dark themes. Clicking "Edit" on an article automatically bypasses the reader layout so editing works normally. No account or login is required.
+     Open any *.fandom.com wiki article (for example https://elderscrolls.fandom.com/wiki/Whiterun or https://starwars.fandom.com/wiki/Luke_Skywalker). Ads, sidebars, autoplay videos, and sign-in popups are hidden and the article renders in a Wikipedia-style layout. Click the Boring Wiki icon in the toolbar to test the global toggle, per-wiki bypass, and Light/Auto/Dark themes. Clicking Edit on an article bypasses the extension automatically. No login required.
      ```
-6. Click **Submit for Review** (typically 1–3 business days).
+6. Click **Submit for Review**.
 
 ---
 
-## 4. Firefox Add-ons (AMO) Submission Steps
+## 4. Firefox Add-ons (AMO) Submission
 
-Go to: https://addons.mozilla.org/developers/
+Dashboard: https://addons.mozilla.org/developers/
 
-1. Sign in with your Mozilla account and set your public display name to **Siddhant Madhur**.
-2. Click **Submit a New Add-on** → **On this site** (listed publicly on AMO).
-3. Upload `dist/boring-wiki-firefox.xpi`.
-   - AMO automatically validates `manifest.json` (including `boring-wiki@smadhur.dev`, `strict_min_version: "140.0"`, and `data_collection_permissions: { required: ["none"] }`).
-4. **Do You Need to Submit Source Code?**
-   - Select **No**. All JavaScript and CSS in `dist/boring-wiki-firefox.xpi` is plain, unminified, unbundled, human-readable source code.
-5. **Describe Your Add-on:**
+1. Sign in with your Mozilla account and set your display name to `Siddhant Madhur`.
+2. Click **Submit a New Add-on** -> **On this site** and upload `dist/boring-wiki-firefox.xpi`.
+3. **Source code prompt:** Select **No** (all JS/CSS in the package is plain, unminified source code).
+4. **Listing details:**
    - **Name:** `Boring Wiki`
    - **Summary & Description:** Paste from Section 2 above.
-   - **Categories:** `Appearance`, `Privacy & Security`
+   - **Categories:** `Appearance`, `Games & Entertainment`, `Privacy & Security`
    - **Support Email:** `support@smadhur.dev`
    - **Support Site:** `https://github.com/siddhantmadhur/boring-wiki/issues`
    - **Homepage:** `https://smadhur.dev`
    - **License:** `MIT License`
-   - **Privacy Policy:** Check "This add-on has a privacy policy" or link `https://github.com/siddhantmadhur/boring-wiki/blob/main/PRIVACY.md` in the listing.
-   - **Screenshots:** Upload the three `1280×800` screenshots from `store-assets/`.
-6. **Notes for Reviewers:**
+   - **Privacy Policy:** Link `https://github.com/siddhantmadhur/boring-wiki/blob/main/PRIVACY.md`
+   - **Screenshots:** Upload the three `1280x800` PNGs from `store-assets/`.
+5. **Notes for Reviewers:**
    ```text
-   Boring Wiki strips ads, autoplay videos, side rails, and login popups on *.fandom.com and applies a minimal Wikipedia-style reading layout. All shipped JS and CSS is unminified vanilla code (no bundler/transpiler). To test, visit any *.fandom.com wiki article (e.g., https://elderscrolls.fandom.com/wiki/Whiterun) and click the toolbar icon to toggle global state, per-wiki bypass, or Light/Auto/Dark theme.
+   Boring Wiki strips ads, autoplay videos, sidebars, and popups on *.fandom.com and applies a Wikipedia-style reading layout. All JS and CSS in the package is unminified vanilla source with no bundler or transpiler. Visit any *.fandom.com article (such as https://elderscrolls.fandom.com/wiki/Whiterun) and click the toolbar icon to test global toggle, per-wiki bypass, and theme switching.
    ```
-7. Click **Submit Version** (automated review often approves within minutes to a few hours).
+6. Click **Submit Version**.
 
 ---
 
-## 5. Releasing Future Updates
+## 5. Publishing Updates
 
-1. Bump `"version"` in both `manifests/manifest.base.json` and `package.json` (e.g., `"1.0.1"`).
-2. Run:
-   ```bash
-   npm test && npm run package
-   ```
-3. Upload the new `dist/boring-wiki-chrome.zip` to Chrome Web Store (**Package → Upload new package**) and `dist/boring-wiki-firefox.xpi` to Firefox AMO (**Upload New Version**).
+1. Increment `"version"` in `manifests/manifest.base.json` and `package.json`.
+2. Run `npm test && npm run package`.
+3. Upload the updated `dist/boring-wiki-chrome.zip` and `dist/boring-wiki-firefox.xpi`.

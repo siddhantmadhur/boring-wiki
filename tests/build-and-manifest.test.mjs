@@ -36,6 +36,7 @@ test('build produces valid Chrome and Firefox MV3 bundles', () => {
   // Chrome MV3 assertions
   assert.equal(chromeManifest.manifest_version, 3);
   assert.equal(chromeManifest.name, 'Boring Wiki');
+  assert.ok(chromeManifest.description.length <= 132, 'Chrome Web Store caps description at 132 chars');
   assert.equal(chromeManifest.author, 'Siddhant Madhur');
   assert.equal(chromeManifest.homepage_url, 'https://smadhur.dev');
   assert.equal(chromeManifest.background.service_worker, 'background.js');

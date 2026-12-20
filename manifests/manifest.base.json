@@ -4,7 +4,7 @@
   "version": "1.0.0",
   "author": "Siddhant Madhur",
   "homepage_url": "https://smadhur.dev",
-  "description": "Strips ads, popups, autoplay videos, and bloat from *.fandom.com pages and transforms them into a clean Wikipedia-style reading experience.",
+  "description": "Makes *.fandom.com wikis look like Wikipedia. Strips ads, popups, autoplay videos, sidebars, and clutter.",
   "icons": {
     "16": "icons/icon16.png",
     "48": "icons/icon48.png",

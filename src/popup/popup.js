@@ -54,11 +54,11 @@
       wikiToggle.disabled = !settings.enabled;
 
       if (!settings.enabled) {
-        wikiStatusSub.textContent = 'Boring Wiki is paused globally';
+        wikiStatusSub.textContent = 'Paused globally';
       } else if (bypassed) {
-        wikiStatusSub.textContent = 'Bypassed — showing original Fandom';
+        wikiStatusSub.textContent = 'Disabled on this wiki';
       } else if (autoBypassed) {
-        wikiStatusSub.textContent = 'Auto-bypassed on editor/login route';
+        wikiStatusSub.textContent = 'Bypassed on editor/login page';
       } else {
         wikiStatusSub.textContent = 'Active on this wiki';
       }
