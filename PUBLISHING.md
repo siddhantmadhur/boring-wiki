@@ -166,15 +166,23 @@ Dashboard: https://addons.mozilla.org/developers/
 
 ## 5. Publishing Updates & Automation
 
-### Manual release
-1. Increment `"version"` in `manifests/manifest.base.json` and `package.json`.
-2. Run `npm test && npm run package`.
-3. Upload the updated `dist/boring-wiki-chrome.zip` and `dist/boring-wiki-firefox.xpi`.
+### Release from a Git tag (no manual version edits needed)
+1. Push a numeric `v*` tag:
+   ```bash
+   git tag v1.0.1
+   git push origin v1.0.1
+   ```
+2. `.github/workflows/release.yml` strips the leading `v` (`1.0.1`), runs `npm test`, injects `1.0.1` into both Chrome and Firefox manifests via `npm run package -- --version=1.0.1`, creates a GitHub Release with `boring-wiki-chrome.zip` and `boring-wiki-firefox.xpi`, and optionally auto-publishes when store secrets are configured:
+   - **Chrome Web Store** (optional): `CWS_PUBLISHER_ID`, `CWS_EXTENSION_ID`, `CWS_CLIENT_ID`, `CWS_CLIENT_SECRET`, `CWS_REFRESH_TOKEN`
+   - **Firefox AMO** (optional): `AMO_JWT_ISSUER`, `AMO_JWT_SECRET` (from https://addons.mozilla.org/developers/addon/api/key/)
 
-### Automated GitHub Actions workflows
+### Local build with a custom version
+```bash
+npm run package -- --version=1.0.1
+```
+*(When `HEAD` is checked out on a `v*` tag, `npm run package` also picks up that tag version automatically.)*
+
+### Other GitHub Actions workflows
 - **CI (`.github/workflows/ci.yml`)**: Runs tests and builds Chrome/Firefox packages on every push and PR.
 - **Weekly Fandom Monitor (`.github/workflows/monitor-fandom.yml`)**: Runs every Monday against live Fandom wikis using headless Chromium with the unpacked extension and opens a `fandom-regression` GitHub issue if a DOM or anti-adblock regression appears.
-- **Tag-based Release & Auto-Publish (`.github/workflows/release.yml`)**: Pushing a version tag (for example `git tag v1.0.1 && git push --tags`) validates the manifest version, creates a GitHub Release with both packages attached, and optionally publishes to Chrome Web Store and Firefox AMO when these repository secrets are configured:
-  - **Chrome Web Store** (optional): `CWS_EXTENSION_ID`, `CWS_CLIENT_ID`, `CWS_CLIENT_SECRET`, `CWS_REFRESH_TOKEN`
-  - **Firefox AMO** (optional): `AMO_JWT_ISSUER`, `AMO_JWT_SECRET` (from https://addons.mozilla.org/developers/addon/api/key/)
 

@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { buildAll } from '../scripts/build.mjs';
+import { buildAll, normalizeVersion } from '../scripts/build.mjs';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const rootDir = path.resolve(__dirname, '..');
@@ -86,6 +86,21 @@ test('build produces valid Chrome and Firefox MV3 bundles', () => {
   }
   assertNoJunkFiles(path.join(distDir, 'chrome'));
   assertNoJunkFiles(path.join(distDir, 'firefox'));
+});
+
+test('build derives and validates extension version from tag/flag override', () => {
+  assert.equal(normalizeVersion('v1.2.3'), '1.2.3');
+  assert.equal(normalizeVersion('2.0'), '2.0');
+  assert.throws(() => normalizeVersion('v1.0.0-beta'), /Invalid extension version/);
+
+  buildAll({ shouldPackage: false, version: 'v1.4.2' });
+  const chromeManifest = JSON.parse(fs.readFileSync(path.join(distDir, 'chrome/manifest.json'), 'utf8'));
+  const firefoxManifest = JSON.parse(fs.readFileSync(path.join(distDir, 'firefox/manifest.json'), 'utf8'));
+  assert.equal(chromeManifest.version, '1.4.2');
+  assert.equal(firefoxManifest.version, '1.4.2');
+
+  // Restore default build output
+  buildAll({ shouldPackage: false });
 });
 
 test('DNR bloat_rules.json is valid and strictly scoped to fandom.com', () => {

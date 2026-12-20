@@ -5,6 +5,11 @@ on:
     tags:
       - 'v*'
   workflow_dispatch:
+    inputs:
+      version:
+        description: 'Version number to build (e.g. 1.0.1). Defaults to manifest.base.json version.'
+        required: false
+        type: string
 
 permissions:
   contents: write
@@ -23,18 +28,23 @@ jobs:
           cache: npm
 
       - run: npm ci
-      - run: npm test
-      - run: npm run package
 
-      - name: Read version and verify tag match
+      - name: Resolve version from Git tag or manual input
         id: meta
         run: |
-          VERSION=$(node -p "require('./manifests/manifest.base.json').version")
-          echo "version=$VERSION" >> "$GITHUB_OUTPUT"
-          if [[ "${GITHUB_REF_TYPE:-}" == "tag" && "${GITHUB_REF_NAME:-}" != "v$VERSION" ]]; then
-            echo "Tag $GITHUB_REF_NAME does not match manifest version v$VERSION" >&2
-            exit 1
+          if [[ "${GITHUB_REF_TYPE:-}" == "tag" ]]; then
+            VERSION="${GITHUB_REF_NAME#v}"
+          elif [[ -n "${{ inputs.version }}" ]]; then
+            VERSION="${{ inputs.version }}"
+            VERSION="${VERSION#v}"
+          else
+            VERSION=$(node -p "require('./manifests/manifest.base.json').version")
           fi
+          echo "Resolved release version: $VERSION"
+          echo "version=$VERSION" >> "$GITHUB_OUTPUT"
+
+      - run: npm test
+      - run: npm run package -- --version="${{ steps.meta.outputs.version }}"
 
       - name: Upload built packages for publish jobs
         uses: actions/upload-artifact@v4
@@ -64,12 +74,13 @@ jobs:
       - name: Check Chrome Web Store secrets
         id: check
         env:
+          CWS_PUBLISHER_ID: ${{ secrets.CWS_PUBLISHER_ID }}
           CWS_EXTENSION_ID: ${{ secrets.CWS_EXTENSION_ID }}
           CWS_CLIENT_ID: ${{ secrets.CWS_CLIENT_ID }}
           CWS_CLIENT_SECRET: ${{ secrets.CWS_CLIENT_SECRET }}
           CWS_REFRESH_TOKEN: ${{ secrets.CWS_REFRESH_TOKEN }}
         run: |
-          if [[ -n "$CWS_EXTENSION_ID" && -n "$CWS_CLIENT_ID" && -n "$CWS_CLIENT_SECRET" && -n "$CWS_REFRESH_TOKEN" ]]; then
+          if [[ -n "$CWS_PUBLISHER_ID" && -n "$CWS_EXTENSION_ID" && -n "$CWS_CLIENT_ID" && -n "$CWS_CLIENT_SECRET" && -n "$CWS_REFRESH_TOKEN" ]]; then
             echo "ready=true" >> "$GITHUB_OUTPUT"
           else
             echo "ready=false" >> "$GITHUB_OUTPUT"
@@ -82,9 +93,10 @@ jobs:
           name: release-packages
           path: dist
 
-      - name: Upload and publish to Chrome Web Store
+      - name: Upload and publish to Chrome Web Store (API v2)
         if: steps.check.outputs.ready == 'true'
         env:
+          CWS_PUBLISHER_ID: ${{ secrets.CWS_PUBLISHER_ID }}
           CWS_EXTENSION_ID: ${{ secrets.CWS_EXTENSION_ID }}
           CWS_CLIENT_ID: ${{ secrets.CWS_CLIENT_ID }}
           CWS_CLIENT_SECRET: ${{ secrets.CWS_CLIENT_SECRET }}
@@ -94,19 +106,19 @@ jobs:
             -d "client_id=$CWS_CLIENT_ID" \
             -d "client_secret=$CWS_CLIENT_SECRET" \
             -d "refresh_token=$CWS_REFRESH_TOKEN" \
-            -d "grant_type=refresh_token" | node -e "const d = JSON.parse(require('fs').readFileSync(0,'utf8')); console.log(d.access_token || '');")
-
-          curl -fsSL -X PUT \
-            -H "Authorization: Bearer $TOKEN" \
-            -H "x-goog-api-version: 2" \
-            -T dist/boring-wiki-chrome.zip \
-            "https://www.googleapis.com/upload/chromewebstore/v1.1/items/$CWS_EXTENSION_ID"
+            -d "grant_type=refresh_token" | node -e "const d = JSON.parse(require('fs').readFileSync(0,'utf8')); if (!d.access_token) process.exit(1); console.log(d.access_token);")
 
           curl -fsSL -X POST \
             -H "Authorization: Bearer $TOKEN" \
-            -H "x-goog-api-version: 2" \
-            -H "Content-Length: 0" \
-            "https://www.googleapis.com/chromewebstore/v1.1/items/$CWS_EXTENSION_ID/publish"
+            -H "Content-Type: application/zip" \
+            --data-binary @dist/boring-wiki-chrome.zip \
+            "https://chromewebstore.googleapis.com/upload/v2/publishers/$CWS_PUBLISHER_ID/items/$CWS_EXTENSION_ID:upload"
+
+          curl -fsSL -X POST \
+            -H "Authorization: Bearer $TOKEN" \
+            -H "Content-Type: application/json" \
+            -d '{}' \
+            "https://chromewebstore.googleapis.com/v2/publishers/$CWS_PUBLISHER_ID/items/$CWS_EXTENSION_ID:publish"
 
   publish-firefox:
     needs: build-release

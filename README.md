@@ -2,6 +2,14 @@
 
 A Chrome and Firefox (Manifest V3) extension that strips ads, popups, autoplay videos, and sidebars from `*.fandom.com` pages and restyles them like Wikipedia.
 
+![Before and after Boring Wiki](store-assets/screenshot-2-before-after.png)
+
+## Screenshots
+
+| Light theme (default) | Dark theme & toolbar popup |
+| --- | --- |
+| ![Boring Wiki light theme](store-assets/screenshot-1-light.png) | ![Boring Wiki dark theme and popup](store-assets/screenshot-3-dark-popup.png) |
+
 ## What It Does
 
 - **Blocks Fandom bloat at the network level**: Uses `declarativeNetRequest` rules scoped strictly to `fandom.com` to block ad networks, trackers, and autoplay video players (JWPlayer, Connatix).
