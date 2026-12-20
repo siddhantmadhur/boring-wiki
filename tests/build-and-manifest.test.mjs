@@ -55,6 +55,7 @@ test('build produces valid Chrome and Firefox MV3 bundles', () => {
   assert.equal(firefoxManifest.background.service_worker, undefined);
   assert.equal(firefoxManifest.browser_specific_settings.gecko.id, 'boring-wiki@smadhur.dev');
   assert.equal(firefoxManifest.browser_specific_settings.gecko.strict_min_version, '140.0');
+  assert.equal(firefoxManifest.browser_specific_settings.gecko_android.strict_min_version, '142.0');
   assert.deepEqual(firefoxManifest.browser_specific_settings.gecko.data_collection_permissions, {
     required: ['none'],
   });

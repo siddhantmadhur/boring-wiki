@@ -27,7 +27,7 @@ This outputs:
 | Field | Value to Enter | Notes |
 | --- | --- | --- |
 | **Developer / Publisher Name** | `Siddhant Madhur` | Shown publicly on both stores |
-| **Public Developer / Support Email** | `support@reocelot.com` | Shown publicly; must pass email verification link |
+| **Public Developer / Support Email** | `support@smadhur.dev` | Shown publicly; must pass email verification link |
 | **Chrome Web Store Fee** | `$5 USD` (one-time) | Requires a Google account with **2-Step Verification** enabled |
 | **Firefox AMO Fee** | Free | Uses a Mozilla account (`accounts.firefox.com`) |
 | **EU DSA Trader Status** | **Non-trader** (free, non-commercial) | Since Boring Wiki is free with no monetization, you do **not** need to display a street address or phone number |
@@ -99,7 +99,7 @@ Go to: https://chrome.google.com/webstore/devconsole
 1. **Account Tab (first time only):**
    - Pay the one-time $5 registration fee.
    - Set **Publisher display name**: `Siddhant Madhur`
-   - Set **Contact email**: `support@reocelot.com` and click the verification link sent to that inbox.
+   - Set **Contact email**: `support@smadhur.dev` and click the verification link sent to that inbox.
    - Under **Trader declaration**, select **Non-trader** (free personal/open-source project).
 2. **Items → New Item:**
    - Upload `dist/boring-wiki-chrome.zip`.
@@ -170,7 +170,7 @@ Go to: https://addons.mozilla.org/developers/
    - **Name:** `Boring Wiki`
    - **Summary & Description:** Paste from Section 2 above.
    - **Categories:** `Appearance`, `Privacy & Security`
-   - **Support Email:** `support@reocelot.com`
+   - **Support Email:** `support@smadhur.dev`
    - **Support Site:** `https://github.com/siddhantmadhur/boring-wiki/issues`
    - **Homepage:** `https://smadhur.dev`
    - **License:** `MIT License`

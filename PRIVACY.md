@@ -2,7 +2,7 @@
 
 **Effective Date:** December 19, 2026  
 **Developer:** Siddhant Madhur  
-**Contact:** support@reocelot.com  
+**Contact:** support@smadhur.dev  
 **Website:** https://smadhur.dev  
 **Source Code:** https://github.com/siddhantmadhur/boring-wiki
 
@@ -41,4 +41,4 @@ If this privacy policy changes in a future version, the updated policy will be p
 
 ## Contact
 
-If you have questions or privacy concerns, please email **support@reocelot.com** or open an issue at https://github.com/siddhantmadhur/boring-wiki/issues.
+If you have questions or privacy concerns, please email **support@smadhur.dev** or open an issue at https://github.com/siddhantmadhur/boring-wiki/issues.
