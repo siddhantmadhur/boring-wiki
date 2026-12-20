@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Boring Wiki</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <div class="popup-root">
+    <header class="popup-header">
+      <div class="popup-brand">
+        <img src="../icons/icon48.png" alt="" class="popup-icon" width="22" height="22">
+        <span class="popup-title">Boring Wiki</span>
+      </div>
+      <span id="status-badge" class="status-badge status-active">Active</span>
+    </header>
+
+    <main class="popup-body">
+      <div class="control-row">
+        <div class="control-text">
+          <div class="control-label">Clean Wikipedia view</div>
+          <div class="control-sub">Strip ads, popups &amp; bloat on *.fandom.com</div>
+        </div>
+        <label class="switch" aria-label="Enable Boring Wiki globally">
+          <input type="checkbox" id="global-toggle">
+          <span class="slider"></span>
+        </label>
+      </div>
+
+      <div id="wiki-section" class="control-row wiki-row" hidden>
+        <div class="control-text">
+          <div class="control-label" id="wiki-host-label">wiki.fandom.com</div>
+          <div class="control-sub" id="wiki-status-sub">Active on this wiki</div>
+        </div>
+        <label class="switch" aria-label="Enable Boring Wiki on current wiki">
+          <input type="checkbox" id="wiki-toggle">
+          <span class="slider"></span>
+        </label>
+      </div>
+
+      <div class="theme-section">
+        <div class="control-label">Appearance</div>
+        <div class="segmented" role="radiogroup" aria-label="Wikipedia theme">
+          <button type="button" class="seg-btn" data-theme="light" role="radio" aria-checked="false">Light</button>
+          <button type="button" class="seg-btn" data-theme="auto" role="radio" aria-checked="false">Auto</button>
+          <button type="button" class="seg-btn" data-theme="dark" role="radio" aria-checked="false">Dark</button>
+        </div>
+      </div>
+    </main>
+
+    <footer id="bypass-footer" class="popup-footer" hidden>
+      <span id="bypass-count" class="bypass-count">0 wikis bypassed</span>
+      <button type="button" id="clear-bypasses" class="link-btn">Reset</button>
+    </footer>
+  </div>
+
+  <script src="../shared/compat.js"></script>
+  <script src="../shared/state.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>

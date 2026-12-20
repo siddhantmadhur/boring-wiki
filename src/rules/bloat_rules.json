@@ -1,0 +1,332 @@
+[
+  {
+    "id": 1,
+    "priority": 1,
+    "action": { "type": "block" },
+    "condition": {
+      "urlFilter": "||doubleclick.net^",
+      "initiatorDomains": ["fandom.com"],
+      "resourceTypes": ["script", "xmlhttprequest", "sub_frame", "image", "ping", "other"]
+    }
+  },
+  {
+    "id": 2,
+    "priority": 1,
+    "action": { "type": "block" },
+    "condition": {
+      "urlFilter": "||googlesyndication.com^",
+      "initiatorDomains": ["fandom.com"],
+      "resourceTypes": ["script", "xmlhttprequest", "sub_frame", "image", "ping", "other"]
+    }
+  },
+  {
+    "id": 3,
+    "priority": 1,
+    "action": { "type": "block" },
+    "condition": {
+      "urlFilter": "||googleadservices.com^",
+      "initiatorDomains": ["fandom.com"],
+      "resourceTypes": ["script", "xmlhttprequest", "sub_frame", "image", "ping", "other"]
+    }
+  },
+  {
+    "id": 4,
+    "priority": 1,
+    "action": { "type": "block" },
+    "condition": {
+      "urlFilter": "||amazon-adsystem.com^",
+      "initiatorDomains": ["fandom.com"],
+      "resourceTypes": ["script", "xmlhttprequest", "sub_frame", "image", "ping", "other"]
+    }
+  },
+  {
+    "id": 5,
+    "priority": 1,
+    "action": { "type": "block" },
+    "condition": {
+      "urlFilter": "||adnxs.com^",
+      "initiatorDomains": ["fandom.com"],
+      "resourceTypes": ["script", "xmlhttprequest", "sub_frame", "image", "ping", "other"]
+    }
+  },
+  {
+    "id": 6,
+    "priority": 1,
+    "action": { "type": "block" },
+    "condition": {
+      "urlFilter": "||rubiconproject.com^",
+      "initiatorDomains": ["fandom.com"],
+      "resourceTypes": ["script", "xmlhttprequest", "sub_frame", "image", "ping", "other"]
+    }
+  },
+  {
+    "id": 7,
+    "priority": 1,
+    "action": { "type": "block" },
+    "condition": {
+      "urlFilter": "||pubmatic.com^",
+      "initiatorDomains": ["fandom.com"],
+      "resourceTypes": ["script", "xmlhttprequest", "sub_frame", "image", "ping", "other"]
+    }
+  },
+  {
+    "id": 8,
+    "priority": 1,
+    "action": { "type": "block" },
+    "condition": {
+      "urlFilter": "||openx.net^",
+      "initiatorDomains": ["fandom.com"],
+      "resourceTypes": ["script", "xmlhttprequest", "sub_frame", "image", "ping", "other"]
+    }
+  },
+  {
+    "id": 9,
+    "priority": 1,
+    "action": { "type": "block" },
+    "condition": {
+      "urlFilter": "||criteo.com^",
+      "initiatorDomains": ["fandom.com"],
+      "resourceTypes": ["script", "xmlhttprequest", "sub_frame", "image", "ping", "other"]
+    }
+  },
+  {
+    "id": 10,
+    "priority": 1,
+    "action": { "type": "block" },
+    "condition": {
+      "urlFilter": "||casalemedia.com^",
+      "initiatorDomains": ["fandom.com"],
+      "resourceTypes": ["script", "xmlhttprequest", "sub_frame", "image", "ping", "other"]
+    }
+  },
+  {
+    "id": 11,
+    "priority": 1,
+    "action": { "type": "block" },
+    "condition": {
+      "urlFilter": "||taboola.com^",
+      "initiatorDomains": ["fandom.com"],
+      "resourceTypes": ["script", "xmlhttprequest", "sub_frame", "image", "ping", "other"]
+    }
+  },
+  {
+    "id": 12,
+    "priority": 1,
+    "action": { "type": "block" },
+    "condition": {
+      "urlFilter": "||outbrain.com^",
+      "initiatorDomains": ["fandom.com"],
+      "resourceTypes": ["script", "xmlhttprequest", "sub_frame", "image", "ping", "other"]
+    }
+  },
+  {
+    "id": 13,
+    "priority": 1,
+    "action": { "type": "block" },
+    "condition": {
+      "urlFilter": "||adsrvr.org^",
+      "initiatorDomains": ["fandom.com"],
+      "resourceTypes": ["script", "xmlhttprequest", "sub_frame", "image", "ping", "other"]
+    }
+  },
+  {
+    "id": 14,
+    "priority": 1,
+    "action": { "type": "block" },
+    "condition": {
+      "urlFilter": "||indexww.com^",
+      "initiatorDomains": ["fandom.com"],
+      "resourceTypes": ["script", "xmlhttprequest", "sub_frame", "image", "ping", "other"]
+    }
+  },
+  {
+    "id": 15,
+    "priority": 1,
+    "action": { "type": "block" },
+    "condition": {
+      "urlFilter": "||media.net^",
+      "initiatorDomains": ["fandom.com"],
+      "resourceTypes": ["script", "xmlhttprequest", "sub_frame", "image", "ping", "other"]
+    }
+  },
+  {
+    "id": 16,
+    "priority": 1,
+    "action": { "type": "block" },
+    "condition": {
+      "urlFilter": "||jwplayer.com^",
+      "initiatorDomains": ["fandom.com"],
+      "resourceTypes": ["script", "xmlhttprequest", "sub_frame", "media", "stylesheet", "other"]
+    }
+  },
+  {
+    "id": 17,
+    "priority": 1,
+    "action": { "type": "block" },
+    "condition": {
+      "urlFilter": "||jwpcdn.com^",
+      "initiatorDomains": ["fandom.com"],
+      "resourceTypes": ["script", "xmlhttprequest", "sub_frame", "media", "stylesheet", "other"]
+    }
+  },
+  {
+    "id": 18,
+    "priority": 1,
+    "action": { "type": "block" },
+    "condition": {
+      "urlFilter": "||jwcdn.com^",
+      "initiatorDomains": ["fandom.com"],
+      "resourceTypes": ["script", "xmlhttprequest", "sub_frame", "media", "stylesheet", "other"]
+    }
+  },
+  {
+    "id": 19,
+    "priority": 1,
+    "action": { "type": "block" },
+    "condition": {
+      "urlFilter": "||jwplatform.com^",
+      "initiatorDomains": ["fandom.com"],
+      "resourceTypes": ["script", "xmlhttprequest", "sub_frame", "media", "image", "other"]
+    }
+  },
+  {
+    "id": 20,
+    "priority": 1,
+    "action": { "type": "block" },
+    "condition": {
+      "urlFilter": "||jwpsrv.com^",
+      "initiatorDomains": ["fandom.com"],
+      "resourceTypes": ["script", "xmlhttprequest", "sub_frame", "media", "ping", "other"]
+    }
+  },
+  {
+    "id": 21,
+    "priority": 1,
+    "action": { "type": "block" },
+    "condition": {
+      "urlFilter": "||connatix.com^",
+      "initiatorDomains": ["fandom.com"],
+      "resourceTypes": ["script", "xmlhttprequest", "sub_frame", "media", "other"]
+    }
+  },
+  {
+    "id": 22,
+    "priority": 1,
+    "action": { "type": "block" },
+    "condition": {
+      "urlFilter": "||imasdk.googleapis.com^",
+      "initiatorDomains": ["fandom.com"],
+      "resourceTypes": ["script", "xmlhttprequest", "sub_frame", "media", "other"]
+    }
+  },
+  {
+    "id": 23,
+    "priority": 1,
+    "action": { "type": "block" },
+    "condition": {
+      "urlFilter": "||scorecardresearch.com^",
+      "initiatorDomains": ["fandom.com"],
+      "resourceTypes": ["script", "xmlhttprequest", "image", "ping", "other"]
+    }
+  },
+  {
+    "id": 24,
+    "priority": 1,
+    "action": { "type": "block" },
+    "condition": {
+      "urlFilter": "||quantserve.com^",
+      "initiatorDomains": ["fandom.com"],
+      "resourceTypes": ["script", "xmlhttprequest", "image", "ping", "other"]
+    }
+  },
+  {
+    "id": 25,
+    "priority": 1,
+    "action": { "type": "block" },
+    "condition": {
+      "urlFilter": "||google-analytics.com^",
+      "initiatorDomains": ["fandom.com"],
+      "resourceTypes": ["script", "xmlhttprequest", "image", "ping", "other"]
+    }
+  },
+  {
+    "id": 26,
+    "priority": 1,
+    "action": { "type": "block" },
+    "condition": {
+      "urlFilter": "||googletagmanager.com^",
+      "initiatorDomains": ["fandom.com"],
+      "resourceTypes": ["script", "xmlhttprequest", "sub_frame", "ping", "other"]
+    }
+  },
+  {
+    "id": 27,
+    "priority": 1,
+    "action": { "type": "block" },
+    "condition": {
+      "urlFilter": "||chartbeat.com^",
+      "initiatorDomains": ["fandom.com"],
+      "resourceTypes": ["script", "xmlhttprequest", "image", "ping", "other"]
+    }
+  },
+  {
+    "id": 28,
+    "priority": 1,
+    "action": { "type": "block" },
+    "condition": {
+      "urlFilter": "||permutive.com^",
+      "initiatorDomains": ["fandom.com"],
+      "resourceTypes": ["script", "xmlhttprequest", "ping", "other"]
+    }
+  },
+  {
+    "id": 29,
+    "priority": 1,
+    "action": { "type": "block" },
+    "condition": {
+      "urlFilter": "||cdn.cookielaw.org^",
+      "initiatorDomains": ["fandom.com"],
+      "resourceTypes": ["script", "xmlhttprequest", "stylesheet", "other"]
+    }
+  },
+  {
+    "id": 30,
+    "priority": 1,
+    "action": { "type": "block" },
+    "condition": {
+      "urlFilter": "||static.wikia.nocookie.net/ad-engine/",
+      "initiatorDomains": ["fandom.com"],
+      "resourceTypes": ["script", "xmlhttprequest", "stylesheet", "other"]
+    }
+  },
+  {
+    "id": 31,
+    "priority": 1,
+    "action": { "type": "block" },
+    "condition": {
+      "urlFilter": "||wikia.nocookie.net/ads/",
+      "initiatorDomains": ["fandom.com"],
+      "resourceTypes": ["script", "xmlhttprequest", "sub_frame", "image", "other"]
+    }
+  },
+  {
+    "id": 32,
+    "priority": 1,
+    "action": { "type": "block" },
+    "condition": {
+      "urlFilter": "ageGateUnit",
+      "initiatorDomains": ["fandom.com"],
+      "resourceTypes": ["script", "xmlhttprequest"]
+    }
+  },
+  {
+    "id": 33,
+    "priority": 1,
+    "action": { "type": "block" },
+    "condition": {
+      "urlFilter": "||beacon.wikia-services.com^",
+      "initiatorDomains": ["fandom.com"],
+      "resourceTypes": ["script", "xmlhttprequest", "image", "ping", "other"]
+    }
+  }
+]

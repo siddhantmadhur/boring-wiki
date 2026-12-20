@@ -1,0 +1,158 @@
+/*
+ * FixFandom — Layer 2 Cosmetic Stripping
+ * All rules are scoped to html[data-fixfandom="active"] so toggling OFF
+ * restores the original Fandom page immediately without reload.
+ */
+
+/* Dynamically neutralized elements from cleaner.js */
+html[data-fixfandom="active"] [data-ff-hidden="1"] {
+  display: none !important;
+  visibility: hidden !important;
+  pointer-events: none !important;
+}
+
+/* Global navigation, explore bars, sticky headers, and side tools */
+html[data-fixfandom="active"] .global-navigation,
+html[data-fixfandom="active"] .global-top-navigation,
+html[data-fixfandom="active"] .global-explore-navigation,
+html[data-fixfandom="active"] .fandom-sticky-header,
+html[data-fixfandom="active"] .community-header-wrapper,
+html[data-fixfandom="active"] .fandom-community-header,
+html[data-fixfandom="active"] .fandom-community-header__background,
+html[data-fixfandom="active"] .fandom-community-header__community-navigation,
+html[data-fixfandom="active"] .page-side-tools,
+html[data-fixfandom="active"] .page-side-tools__wrapper,
+html[data-fixfandom="active"] #WikiaBar,
+html[data-fixfandom="active"] .wikia-bar,
+html[data-fixfandom="active"] #WikiaBarWrapper,
+html[data-fixfandom="active"] .WikiaBarWrapper,
+html[data-fixfandom="active"] .global-registration-buttons,
+html[data-fixfandom="active"] .page-header__contribution-buttons {
+  display: none !important;
+}
+
+/* Right rail and sidebar promo widgets */
+html[data-fixfandom="active"] .page__right-rail,
+html[data-fixfandom="active"] .right-rail-wrapper,
+html[data-fixfandom="active"] .WikiaRail,
+html[data-fixfandom="active"] .rail-module,
+html[data-fixfandom="active"] .rail-sticky-module,
+html[data-fixfandom="active"] .sticky-modules-wrapper,
+html[data-fixfandom="active"] #rail-boxad-wrapper,
+html[data-fixfandom="active"] .render-wiki-recommendations {
+  display: none !important;
+}
+
+/* Ads, placeholders, and sponsored slots */
+html[data-fixfandom="active"] .top-ads-container,
+html[data-fixfandom="active"] .bottom-ads-container,
+html[data-fixfandom="active"] .ad-slot-placeholder,
+html[data-fixfandom="active"] .gpt-ad,
+html[data-fixfandom="active"] [id^="incontent_"],
+html[data-fixfandom="active"] [id$="_leaderboard"],
+html[data-fixfandom="active"] [id$="_boxad"],
+html[data-fixfandom="active"] [id^="floor_adhesion"],
+html[data-fixfandom="active"] [id^="top_leaderboard"],
+html[data-fixfandom="active"] [data-gpt-slot-params],
+html[data-fixfandom="active"] .ae-translatable-label,
+html[data-fixfandom="active"] .instant-suggestion {
+  display: none !important;
+}
+
+/* Featured autoplay videos, JWPlayer, Connatix */
+html[data-fixfandom="active"] .featured-video__wrapper,
+html[data-fixfandom="active"] .featured-video,
+html[data-fixfandom="active"] #featured-video__player-container,
+html[data-fixfandom="active"] .jwplayer,
+html[data-fixfandom="active"] .jw-wrapper,
+html[data-fixfandom="active"] .jw-video,
+html[data-fixfandom="active"] [id^="jwplayer"],
+html[data-fixfandom="active"] .cnx-main-container,
+html[data-fixfandom="active"] .canonical-video-placeholder {
+  display: none !important;
+}
+
+/* Footers, mixed content fan feed, and comments bloat */
+html[data-fixfandom="active"] .global-footer,
+html[data-fixfandom="active"] .wds-global-footer,
+html[data-fixfandom="active"] #mixed-content-footer,
+html[data-fixfandom="active"] .mcf-wrapper,
+html[data-fixfandom="active"] .mcf-content,
+html[data-fixfandom="active"] #articleComments,
+html[data-fixfandom="active"] .article-comments,
+html[data-fixfandom="active"] .page-footer__languages,
+html[data-fixfandom="active"] .license-description-wrapper {
+  display: none !important;
+}
+
+/* Popups, login modals, notifications, consent banners, and overlays */
+html[data-fixfandom="active"] .notifications-placeholder,
+html[data-fixfandom="active"] .wds-banner-notification__container,
+html[data-fixfandom="active"] .fandom-signin-modal,
+html[data-fixfandom="active"] #signin-modal,
+html[data-fixfandom="active"] .signin-modal,
+html[data-fixfandom="active"] #onetrust-consent-sdk,
+html[data-fixfandom="active"] .onetrust-pc-dark-filter,
+html[data-fixfandom="active"] .ot-sdk-container,
+html[data-fixfandom="active"] .age-gate,
+html[data-fixfandom="active"] [data-testid*="age-gate"] {
+  display: none !important;
+}
+
+/* Hide Fandom's original page header once Wikipedia shell mounts its replacement */
+html[data-fixfandom="active"][data-ff-mounted="1"] .page-header {
+  display: none !important;
+}
+
+/* Hide inline ToC on wide screens when the sticky Wikipedia left sidebar ToC is active */
+@media (min-width: 1024px) {
+  html[data-fixfandom="active"][data-ff-has-toc="1"] #toc,
+  html[data-fixfandom="active"][data-ff-has-toc="1"] .toc {
+    display: none !important;
+  }
+}
+
+/* Ensure scroll stays unlocked with only ONE native viewport scrollbar */
+html[data-fixfandom="active"] {
+  overflow-x: clip !important;
+  overflow-y: visible !important;
+  height: auto !important;
+  min-height: 0 !important;
+  max-height: none !important;
+  position: static !important;
+  top: 0 !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  scroll-padding-top: 72px;
+}
+
+html[data-fixfandom="active"] body {
+  overflow: visible !important;
+  height: auto !important;
+  min-height: 100vh !important;
+  max-height: none !important;
+  position: static !important;
+  top: 0 !important;
+  margin: 0 !important;
+  padding: 0 !important;
+}
+
+/* Reset Fandom's left global-nav gutter, fixed container sizing, and nested scrollbars */
+html[data-fixfandom="active"] .main-container,
+html[data-fixfandom="active"] .resizable-container,
+html[data-fixfandom="active"] .page,
+html[data-fixfandom="active"] main.page__main,
+html[data-fixfandom="active"] #content,
+html[data-fixfandom="active"] .page-content {
+  overflow: visible !important;
+  height: auto !important;
+  max-height: none !important;
+}
+
+html[data-fixfandom="active"] .main-container {
+  margin-left: 0 !important;
+  width: 100% !important;
+  min-width: 0 !important;
+  max-width: 100% !important;
+  padding: 0 !important;
+}

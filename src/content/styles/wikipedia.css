@@ -1,0 +1,864 @@
+/*
+ * FixFandom — Wikipedia (Vector 2022) Theme & Layout
+ * All rules are scoped to html[data-fixfandom="active"].
+ */
+
+/* ==========================================================================
+   1. Theme Tokens (Light default, Dark via attribute or prefers-color-scheme)
+   ========================================================================== */
+
+html[data-fixfandom="active"],
+html[data-fixfandom="active"] body {
+  --ff-bg: #ffffff;
+  --ff-surface: #f8f9fa;
+  --ff-surface-alt: #eaecf0;
+  --ff-text: #202122;
+  --ff-text-muted: #54595d;
+  --ff-border: #a2a9b1;
+  --ff-border-subtle: #c8ccd1;
+  --ff-border-hairline: #eaecf0;
+  --ff-link: #3366cc;
+  --ff-link-hover: #2a4b8d;
+  --ff-link-visited: #795cb2;
+  --ff-link-red: #d73333;
+  --ff-code-bg: #f8f9fa;
+  --ff-quote-border: #c8ccd1;
+  --ff-focus-ring: #3366cc;
+  --ff-font-serif: 'Linux Libertine', 'Georgia', 'Times New Roman', Times, serif;
+  --ff-font-sans: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Inter, Helvetica, Arial, sans-serif;
+  --ff-font-mono: ui-monospace, 'SFMono-Regular', Menlo, Consolas, 'Liberation Mono', monospace;
+
+  /* Override Fandom's custom per-wiki theme CSS variables on both html & body (beats body.theme-fandomdesktop-dark) */
+  --theme-page-background-color: var(--ff-bg) !important;
+  --theme-page-background-color--rgb: 255, 255, 255 !important;
+  --theme-page-background-color--secondary: var(--ff-surface) !important;
+  --theme-page-dynamic-color-1: var(--ff-text) !important;
+  --theme-page-dynamic-color-1--rgb: 32, 33, 34 !important;
+  --theme-page-dynamic-color-2: var(--ff-text-muted) !important;
+  --theme-body-background-color: var(--ff-bg) !important;
+  --theme-body-background-color--rgb: 255, 255, 255 !important;
+  --theme-body-dynamic-color-1: var(--ff-text) !important;
+  --theme-body-dynamic-color-2: var(--ff-text-muted) !important;
+  --theme-page-text-color: var(--ff-text) !important;
+  --theme-page-text-color--rgb: 32, 33, 34 !important;
+  --theme-link-color: var(--ff-link) !important;
+  --theme-link-color--hover: var(--ff-link-hover) !important;
+  --theme-link-dynamic-color-1: var(--ff-bg) !important;
+  --theme-accent-color: var(--ff-link) !important;
+  --theme-accent-color--hover: var(--ff-link-hover) !important;
+  --theme-accent-dynamic-color-1: var(--ff-bg) !important;
+  --theme-border-color: var(--ff-border-subtle) !important;
+  --theme-sticky-nav-background-color: var(--ff-bg) !important;
+  --theme-community-header-color: var(--ff-text) !important;
+  color-scheme: light;
+}
+
+html[data-fixfandom="active"][data-fixfandom-theme="dark"],
+html[data-fixfandom="active"][data-fixfandom-theme="dark"] body {
+  --ff-bg: #101418;
+  --ff-surface: #1a1f24;
+  --ff-surface-alt: #242b33;
+  --ff-text: #eaecf0;
+  --ff-text-muted: #a2a9b1;
+  --ff-border: #54595d;
+  --ff-border-subtle: #3a4047;
+  --ff-border-hairline: #272d34;
+  --ff-link: #88a3e8;
+  --ff-link-hover: #a7bcf0;
+  --ff-link-visited: #b093db;
+  --ff-link-red: #ff7b7b;
+  --ff-code-bg: #1a1f24;
+  --ff-quote-border: #54595d;
+  --ff-focus-ring: #88a3e8;
+  --theme-page-background-color--rgb: 16, 20, 24 !important;
+  --theme-body-background-color--rgb: 16, 20, 24 !important;
+  --theme-page-text-color--rgb: 234, 236, 240 !important;
+  --theme-page-dynamic-color-1--rgb: 234, 236, 240 !important;
+  color-scheme: dark;
+}
+
+@media (prefers-color-scheme: dark) {
+  html[data-fixfandom="active"][data-fixfandom-theme="auto"],
+  html[data-fixfandom="active"][data-fixfandom-theme="auto"] body {
+    --ff-bg: #101418;
+    --ff-surface: #1a1f24;
+    --ff-surface-alt: #242b33;
+    --ff-text: #eaecf0;
+    --ff-text-muted: #a2a9b1;
+    --ff-border: #54595d;
+    --ff-border-subtle: #3a4047;
+    --ff-border-hairline: #272d34;
+    --ff-link: #88a3e8;
+    --ff-link-hover: #a7bcf0;
+    --ff-link-visited: #b093db;
+    --ff-link-red: #ff7b7b;
+    --ff-code-bg: #1a1f24;
+    --ff-quote-border: #54595d;
+    --ff-focus-ring: #88a3e8;
+    --theme-page-background-color--rgb: 16, 20, 24 !important;
+    --theme-body-background-color--rgb: 16, 20, 24 !important;
+    --theme-page-text-color--rgb: 234, 236, 240 !important;
+    --theme-page-dynamic-color-1--rgb: 234, 236, 240 !important;
+    color-scheme: dark;
+  }
+}
+
+/* ==========================================================================
+   2. Base Page Reset (Neutralize Fandom backgrounds & chrome)
+   ========================================================================== */
+
+html[data-fixfandom="active"],
+html[data-fixfandom="active"] body {
+  background: var(--ff-bg) !important;
+  background-image: none !important;
+  color: var(--ff-text) !important;
+  font-family: var(--ff-font-sans) !important;
+  font-size: 16px !important;
+  line-height: 1.6 !important;
+  -webkit-font-smoothing: antialiased;
+}
+
+html[data-fixfandom="active"] .main-container,
+html[data-fixfandom="active"] .resizable-container,
+html[data-fixfandom="active"] .page,
+html[data-fixfandom="active"] main.page__main,
+html[data-fixfandom="active"] #content,
+html[data-fixfandom="active"] .page-content {
+  background: var(--ff-bg) !important;
+  background-image: none !important;
+  color: var(--ff-text) !important;
+  box-shadow: none !important;
+  border: none !important;
+}
+
+/* ==========================================================================
+   3. Top Wikipedia Header (#ff-header)
+   ========================================================================== */
+
+html[data-fixfandom="active"] #ff-header {
+  position: sticky !important;
+  top: 0 !important;
+  left: 0 !important;
+  right: 0 !important;
+  z-index: 900 !important;
+  background: var(--ff-bg) !important;
+  border-bottom: 1px solid var(--ff-border-hairline) !important;
+  width: 100% !important;
+  height: auto !important;
+  min-height: 54px !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  transform: none !important;
+  box-sizing: border-box !important;
+}
+
+html[data-fixfandom="active"] .ff-header-inner {
+  max-width: 1460px !important;
+  margin: 0 auto !important;
+  padding: 10px 24px !important;
+  display: flex !important;
+  align-items: center !important;
+  gap: 20px !important;
+  box-sizing: border-box !important;
+}
+
+html[data-fixfandom="active"] .ff-brand {
+  display: flex;
+  flex-direction: column;
+  text-decoration: none !important;
+  color: var(--ff-text) !important;
+  flex-shrink: 0;
+  line-height: 1.15;
+}
+
+html[data-fixfandom="active"] .ff-brand-title {
+  font-family: var(--ff-font-serif);
+  font-size: 19px;
+  font-weight: 400;
+  letter-spacing: -0.01em;
+  color: var(--ff-text);
+}
+
+html[data-fixfandom="active"] .ff-brand-sub {
+  font-size: 11px;
+  color: var(--ff-text-muted);
+  letter-spacing: 0.01em;
+}
+
+html[data-fixfandom="active"] .ff-search-form {
+  display: flex;
+  flex: 1 1 420px;
+  max-width: 480px;
+  margin-right: auto;
+}
+
+html[data-fixfandom="active"] .ff-search-input {
+  flex: 1 1 auto;
+  min-width: 0;
+  height: 34px;
+  padding: 0 10px;
+  font-family: var(--ff-font-sans);
+  font-size: 14px;
+  color: var(--ff-text);
+  background: var(--ff-bg);
+  border: 1px solid var(--ff-border);
+  border-right: none;
+  border-radius: 2px 0 0 2px;
+  outline: none;
+  box-sizing: border-box;
+}
+
+html[data-fixfandom="active"] .ff-search-input::placeholder {
+  color: var(--ff-text-muted);
+}
+
+html[data-fixfandom="active"] .ff-search-input:focus {
+  border-color: var(--ff-focus-ring);
+  box-shadow: inset 0 0 0 1px var(--ff-focus-ring);
+}
+
+html[data-fixfandom="active"] .ff-search-btn {
+  height: 34px;
+  padding: 0 14px;
+  font-family: var(--ff-font-sans);
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--ff-text);
+  background: var(--ff-surface);
+  border: 1px solid var(--ff-border);
+  border-radius: 0 2px 2px 0;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+html[data-fixfandom="active"] .ff-search-btn:hover {
+  background: var(--ff-surface-alt);
+}
+
+html[data-fixfandom="active"] .ff-header-links {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  flex-shrink: 0;
+  font-size: 13.5px;
+}
+
+html[data-fixfandom="active"] .ff-header-links a {
+  color: var(--ff-link) !important;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+html[data-fixfandom="active"] .ff-header-links a:hover {
+  text-decoration: underline;
+}
+
+html[data-fixfandom="active"] .ff-bypass-btn {
+  font-family: var(--ff-font-sans);
+  font-size: 12.5px;
+  color: var(--ff-text-muted);
+  background: transparent;
+  border: 1px solid var(--ff-border-subtle);
+  border-radius: 2px;
+  padding: 4px 9px;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+html[data-fixfandom="active"] .ff-bypass-btn:hover {
+  color: var(--ff-text);
+  background: var(--ff-surface);
+  border-color: var(--ff-border);
+}
+
+/* ==========================================================================
+   4. Main Responsive Vector 2022 Layout Grid
+   ========================================================================== */
+
+html[data-fixfandom="active"] .resizable-container {
+  width: 100% !important;
+  max-width: 1460px !important;
+  margin: 0 auto !important;
+  padding: 24px 24px 64px !important;
+  box-sizing: border-box !important;
+  display: block !important;
+}
+
+html[data-fixfandom="active"] .ff-layout-container {
+  width: 100% !important;
+  max-width: 100% !important;
+  margin: 0 auto !important;
+  padding: 0 !important;
+  display: block !important;
+  box-sizing: border-box !important;
+}
+
+html[data-fixfandom="active"] .ff-main-column {
+  width: 100% !important;
+  max-width: 920px !important;
+  min-width: 0 !important;
+  margin: 0 auto !important;
+  padding: 0 !important;
+  float: none !important;
+  box-sizing: border-box !important;
+}
+
+@media (min-width: 1024px) {
+  html[data-fixfandom="active"][data-ff-has-toc="1"] .ff-layout-container {
+    display: grid !important;
+    grid-template-columns: 224px minmax(0, 920px) !important;
+    gap: 36px !important;
+    align-items: start !important;
+    justify-content: center !important;
+  }
+
+  html[data-fixfandom="active"][data-ff-has-toc="1"] #ff-toc-sidebar {
+    grid-column: 1 !important;
+  }
+
+  html[data-fixfandom="active"][data-ff-has-toc="1"] .ff-main-column {
+    grid-column: 2 !important;
+    margin: 0 !important;
+  }
+}
+
+@media (min-width: 1400px) {
+  /* Symmetric 3-column grid keeps the 920px article mathematically centered on wide monitors */
+  html[data-fixfandom="active"][data-ff-has-toc="1"] .ff-layout-container {
+    grid-template-columns: 224px minmax(0, 920px) 224px !important;
+  }
+}
+
+/* ==========================================================================
+   5. Sticky Left Table of Contents Sidebar (#ff-toc-sidebar)
+   ========================================================================== */
+
+html[data-fixfandom="active"] #ff-toc-sidebar {
+  display: none;
+}
+
+@media (min-width: 1024px) {
+  html[data-fixfandom="active"][data-ff-has-toc="1"] #ff-toc-sidebar {
+    display: block;
+    position: sticky;
+    top: 76px;
+    max-height: calc(100vh - 96px);
+    overflow-y: auto;
+    padding-right: 12px;
+    font-size: 13.5px;
+    line-height: 1.45;
+  }
+}
+
+html[data-fixfandom="active"] .ff-toc-title {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--ff-text);
+  padding-bottom: 8px;
+  margin-bottom: 8px;
+  border-bottom: 1px solid var(--ff-border-hairline);
+}
+
+html[data-fixfandom="active"] .ff-toc-list {
+  list-style: none !important;
+  margin: 0 !important;
+  padding: 0 !important;
+}
+
+html[data-fixfandom="active"] .ff-toc-item {
+  margin: 0 !important;
+  padding: 0 !important;
+}
+
+html[data-fixfandom="active"] .ff-toc-item a {
+  display: block;
+  padding: 4px 0;
+  color: var(--ff-link) !important;
+  text-decoration: none;
+  word-break: break-word;
+}
+
+html[data-fixfandom="active"] .ff-toc-item a:hover {
+  text-decoration: underline;
+}
+
+html[data-fixfandom="active"] .ff-toc-item a.is-active {
+  color: var(--ff-text) !important;
+  font-weight: 700;
+}
+
+html[data-fixfandom="active"] .ff-toc-level-3 a {
+  padding-left: 14px;
+  font-size: 13px;
+}
+
+html[data-fixfandom="active"] .ff-toc-level-4 a {
+  padding-left: 26px;
+  font-size: 12.5px;
+}
+
+/* ==========================================================================
+   6. Article Header & Tabs (#ff-article-header)
+   ========================================================================== */
+
+html[data-fixfandom="active"] #ff-article-header {
+  margin-bottom: 18px;
+}
+
+html[data-fixfandom="active"] .ff-article-title-row {
+  border-bottom: 1px solid var(--ff-border);
+  padding-bottom: 4px;
+}
+
+html[data-fixfandom="active"] .ff-article-title {
+  font-family: var(--ff-font-serif) !important;
+  font-size: 29px !important;
+  font-weight: 400 !important;
+  line-height: 1.25 !important;
+  color: var(--ff-text) !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  border: none !important;
+}
+
+html[data-fixfandom="active"] .ff-article-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding-top: 6px;
+  border-bottom: 1px solid var(--ff-border-hairline);
+  padding-bottom: 6px;
+  font-size: 13px;
+  color: var(--ff-text-muted);
+}
+
+html[data-fixfandom="active"] .ff-article-tabs {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+html[data-fixfandom="active"] .ff-tab {
+  color: var(--ff-link) !important;
+  text-decoration: none;
+  padding-bottom: 2px;
+}
+
+html[data-fixfandom="active"] .ff-tab:hover {
+  text-decoration: underline;
+}
+
+html[data-fixfandom="active"] .ff-tab-active {
+  color: var(--ff-text) !important;
+  font-weight: 600;
+  border-bottom: 2px solid var(--ff-text);
+}
+
+/* ==========================================================================
+   7. Article Typography & MediaWiki Content
+   ========================================================================== */
+
+html[data-fixfandom="active"] .mw-parser-output {
+  font-family: var(--ff-font-sans) !important;
+  font-size: 15.5px !important;
+  line-height: 1.65 !important;
+  color: var(--ff-text) !important;
+  overflow-wrap: break-word;
+}
+
+html[data-fixfandom="active"] .mw-parser-output p {
+  margin: 0.65em 0 0.85em !important;
+  line-height: 1.65 !important;
+}
+
+html[data-fixfandom="active"] .mw-parser-output a {
+  color: var(--ff-link) !important;
+  text-decoration: none;
+}
+
+html[data-fixfandom="active"] .mw-parser-output a:visited {
+  color: var(--ff-link-visited) !important;
+}
+
+html[data-fixfandom="active"] .mw-parser-output a:hover {
+  color: var(--ff-link-hover) !important;
+  text-decoration: underline;
+}
+
+html[data-fixfandom="active"] .mw-parser-output a.new,
+html[data-fixfandom="active"] .mw-parser-output a.new:visited {
+  color: var(--ff-link-red) !important;
+}
+
+/* Wikipedia-style section headings */
+html[data-fixfandom="active"] .mw-parser-output h2 {
+  font-family: var(--ff-font-serif) !important;
+  font-size: 22px !important;
+  font-weight: 400 !important;
+  line-height: 1.3 !important;
+  margin: 1.35em 0 0.45em !important;
+  padding: 0 0 3px !important;
+  border-bottom: 1px solid var(--ff-border) !important;
+  color: var(--ff-text) !important;
+  overflow: hidden;
+  scroll-margin-top: 72px;
+}
+
+html[data-fixfandom="active"] .mw-parser-output h3 {
+  font-family: var(--ff-font-sans) !important;
+  font-size: 17.5px !important;
+  font-weight: 700 !important;
+  line-height: 1.35 !important;
+  margin: 1.15em 0 0.35em !important;
+  border: none !important;
+  color: var(--ff-text) !important;
+  scroll-margin-top: 72px;
+}
+
+html[data-fixfandom="active"] .mw-parser-output h4,
+html[data-fixfandom="active"] .mw-parser-output h5 {
+  font-family: var(--ff-font-sans) !important;
+  font-size: 15.5px !important;
+  font-weight: 700 !important;
+  margin: 0.9em 0 0.25em !important;
+  color: var(--ff-text) !important;
+  scroll-margin-top: 72px;
+}
+
+/* Hide noisy inline section edit icons */
+html[data-fixfandom="active"] .mw-parser-output .mw-editsection,
+html[data-fixfandom="active"] .mw-parser-output .editsection,
+html[data-fixfandom="active"] .mw-parser-output .section-edit-link {
+  display: none !important;
+}
+
+/* Lists */
+html[data-fixfandom="active"] .mw-parser-output ul,
+html[data-fixfandom="active"] .mw-parser-output ol {
+  margin: 0.4em 0 0.85em 1.6em !important;
+  padding: 0 !important;
+}
+
+html[data-fixfandom="active"] .mw-parser-output li {
+  margin-bottom: 0.25em;
+}
+
+/* Blockquotes & hatnotes */
+html[data-fixfandom="active"] .mw-parser-output blockquote {
+  margin: 0.9em 0 0.9em 1.25em !important;
+  padding: 4px 0 4px 14px !important;
+  border-left: 3px solid var(--ff-quote-border) !important;
+  background: transparent !important;
+  color: var(--ff-text-muted) !important;
+  font-style: italic;
+}
+
+html[data-fixfandom="active"] .mw-parser-output .hatnote,
+html[data-fixfandom="active"] .mw-parser-output .dablink {
+  font-style: italic;
+  color: var(--ff-text-muted) !important;
+  padding-left: 1.4em;
+  margin-bottom: 0.6em;
+}
+
+/* Code blocks */
+html[data-fixfandom="active"] .mw-parser-output code,
+html[data-fixfandom="active"] .mw-parser-output pre {
+  font-family: var(--ff-font-mono) !important;
+  font-size: 13.5px !important;
+  background: var(--ff-code-bg) !important;
+  color: var(--ff-text) !important;
+  border: 1px solid var(--ff-border-hairline) !important;
+  border-radius: 2px;
+}
+
+html[data-fixfandom="active"] .mw-parser-output code {
+  padding: 1px 4px;
+}
+
+html[data-fixfandom="active"] .mw-parser-output pre {
+  padding: 12px 14px;
+  overflow-x: auto;
+  line-height: 1.5;
+}
+
+/* ==========================================================================
+   8. Portable Infobox -> Classic Wikipedia Infobox
+   ========================================================================== */
+
+html[data-fixfandom="active"] .portable-infobox {
+  float: right !important;
+  clear: right !important;
+  width: 285px !important;
+  max-width: 100% !important;
+  margin: 0 0 18px 24px !important;
+  background: var(--ff-surface) !important;
+  color: var(--ff-text) !important;
+  border: 1px solid var(--ff-border) !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  font-size: 13.5px !important;
+  line-height: 1.45 !important;
+}
+
+html[data-fixfandom="active"] .portable-infobox .pi-title {
+  background: var(--ff-surface-alt) !important;
+  color: var(--ff-text) !important;
+  font-family: var(--ff-font-sans) !important;
+  font-size: 15px !important;
+  font-weight: 700 !important;
+  text-align: center !important;
+  padding: 8px 10px !important;
+  margin: 0 !important;
+  border-bottom: 1px solid var(--ff-border-subtle) !important;
+}
+
+html[data-fixfandom="active"] .portable-infobox .pi-header {
+  background: var(--ff-surface-alt) !important;
+  color: var(--ff-text) !important;
+  font-size: 13px !important;
+  font-weight: 700 !important;
+  text-align: center !important;
+  padding: 5px 8px !important;
+  border-top: 1px solid var(--ff-border-subtle) !important;
+  border-bottom: 1px solid var(--ff-border-subtle) !important;
+}
+
+html[data-fixfandom="active"] .portable-infobox .pi-image {
+  background: var(--ff-bg) !important;
+  padding: 8px !important;
+  text-align: center !important;
+  border-bottom: 1px solid var(--ff-border-hairline) !important;
+}
+
+html[data-fixfandom="active"] .portable-infobox .pi-image img,
+html[data-fixfandom="active"] .portable-infobox .pi-image-thumbnail {
+  max-width: 100% !important;
+  height: auto !important;
+  display: inline-block !important;
+  opacity: 1 !important;
+}
+
+html[data-fixfandom="active"] .portable-infobox .pi-data {
+  display: flex !important;
+  gap: 8px !important;
+  padding: 6px 10px !important;
+  border-bottom: 1px solid var(--ff-border-hairline) !important;
+  background: transparent !important;
+}
+
+html[data-fixfandom="active"] .portable-infobox .pi-data-label {
+  flex: 0 0 38% !important;
+  font-weight: 700 !important;
+  color: var(--ff-text) !important;
+  margin: 0 !important;
+  font-size: 12.5px !important;
+}
+
+html[data-fixfandom="active"] .portable-infobox .pi-data-value {
+  flex: 1 1 62% !important;
+  color: var(--ff-text) !important;
+  margin: 0 !important;
+}
+
+/* ==========================================================================
+   9. Tables, Thumbnails, Message Boxes, Tabbers & Categories
+   ========================================================================== */
+
+html[data-fixfandom="active"] .mw-parser-output table.wikitable,
+html[data-fixfandom="active"] .mw-parser-output table.article-table,
+html[data-fixfandom="active"] .mw-parser-output table.fandom-table {
+  border-collapse: collapse !important;
+  background: var(--ff-surface) !important;
+  color: var(--ff-text) !important;
+  border: 1px solid var(--ff-border) !important;
+  margin: 1em 0 !important;
+  font-size: 14px !important;
+  max-width: 100%;
+}
+
+html[data-fixfandom="active"] .mw-parser-output table.wikitable th,
+html[data-fixfandom="active"] .mw-parser-output table.article-table th,
+html[data-fixfandom="active"] .mw-parser-output table.fandom-table th {
+  background: var(--ff-surface-alt) !important;
+  color: var(--ff-text) !important;
+  border: 1px solid var(--ff-border) !important;
+  padding: 6px 10px !important;
+  font-weight: 700 !important;
+  text-align: left;
+}
+
+html[data-fixfandom="active"] .mw-parser-output table.wikitable td,
+html[data-fixfandom="active"] .mw-parser-output table.article-table td,
+html[data-fixfandom="active"] .mw-parser-output table.fandom-table td {
+  background: var(--ff-bg) !important;
+  color: var(--ff-text) !important;
+  border: 1px solid var(--ff-border-subtle) !important;
+  padding: 6px 10px !important;
+}
+
+/* Images & figure thumbnails */
+html[data-fixfandom="active"] .mw-parser-output img {
+  max-width: 100%;
+  height: auto;
+  opacity: 1 !important;
+}
+
+html[data-fixfandom="active"] .mw-parser-output figure.thumb,
+html[data-fixfandom="active"] .mw-parser-output div.thumbinner {
+  background: var(--ff-surface) !important;
+  border: 1px solid var(--ff-border-subtle) !important;
+  padding: 6px !important;
+  color: var(--ff-text-muted) !important;
+  font-size: 13px !important;
+}
+
+/* Inline ToC fallback for narrow screens */
+html[data-fixfandom="active"] #toc,
+html[data-fixfandom="active"] .toc {
+  background: var(--ff-surface) !important;
+  border: 1px solid var(--ff-border) !important;
+  padding: 10px 14px !important;
+  display: inline-block;
+  margin: 12px 0 18px !important;
+  font-size: 13.5px !important;
+}
+
+/* Notice & message boxes */
+html[data-fixfandom="active"] .mw-parser-output .messagebox,
+html[data-fixfandom="active"] .mw-parser-output .notice,
+html[data-fixfandom="active"] .mw-parser-output .ambox {
+  background: var(--ff-surface) !important;
+  color: var(--ff-text) !important;
+  border: 1px solid var(--ff-border-subtle) !important;
+  border-left: 4px solid var(--ff-link) !important;
+  border-radius: 0 !important;
+  padding: 10px 14px !important;
+  margin: 12px 0 !important;
+}
+
+/* Tabbers (keep interactive wiki tabs clean & readable) */
+html[data-fixfandom="active"] .wds-tabs__wrapper {
+  border-bottom: 1px solid var(--ff-border-subtle) !important;
+}
+
+html[data-fixfandom="active"] .wds-tabs__tab {
+  color: var(--ff-text-muted) !important;
+}
+
+html[data-fixfandom="active"] .wds-tabs__tab.wds-is-current {
+  color: var(--ff-text) !important;
+  border-bottom: 2px solid var(--ff-link) !important;
+}
+
+/* Bottom Wikipedia-style Categories box */
+html[data-fixfandom="active"] .page-footer,
+html[data-fixfandom="active"] .page-footer__categories,
+html[data-fixfandom="active"] #catlinks {
+  margin-top: 28px !important;
+  clear: both !important;
+}
+
+html[data-fixfandom="active"] .page-footer__categories,
+html[data-fixfandom="active"] #catlinks {
+  background: var(--ff-surface) !important;
+  border: 1px solid var(--ff-border) !important;
+  padding: 8px 12px !important;
+  font-size: 13px !important;
+  color: var(--ff-text-muted) !important;
+}
+
+html[data-fixfandom="active"] .page-footer__categories a,
+html[data-fixfandom="active"] #catlinks a {
+  color: var(--ff-link) !important;
+}
+
+/* ==========================================================================
+   10. Generalized Contrast Auto-Repair (for hardcoded custom wiki surfaces)
+   ========================================================================== */
+
+html[data-fixfandom="active"] .mw-parser-output [data-ff-surface="dark"] {
+  --ff-text: #eaecf0;
+  --ff-text-muted: #c8ccd1;
+  --ff-link: #88a3e8;
+  --ff-link-hover: #a7bcf0;
+  --ff-link-visited: #c4a7e7;
+  --ff-border: #54595d;
+  --ff-border-subtle: #3a4047;
+  color: #eaecf0;
+}
+
+html[data-fixfandom="active"] .mw-parser-output [data-ff-surface="dark"] a {
+  color: #88a3e8 !important;
+}
+
+html[data-fixfandom="active"] .mw-parser-output [data-ff-surface="dark"] a:visited {
+  color: #c4a7e7 !important;
+}
+
+html[data-fixfandom="active"] .mw-parser-output [data-ff-surface="dark"] a:hover {
+  color: #b4c8f5 !important;
+}
+
+html[data-fixfandom="active"] .mw-parser-output [data-ff-surface="light"] {
+  --ff-text: #202122;
+  --ff-text-muted: #54595d;
+  --ff-link: #3366cc;
+  --ff-link-hover: #2a4b8d;
+  --ff-link-visited: #795cb2;
+  color: #202122;
+}
+
+html[data-fixfandom="active"] .mw-parser-output [data-ff-surface="light"] a {
+  color: #3366cc !important;
+}
+
+html[data-fixfandom="active"] .mw-parser-output [data-ff-contrast="light"] {
+  color: #eaecf0 !important;
+}
+
+html[data-fixfandom="active"] .mw-parser-output a[data-ff-contrast="light"] {
+  color: #88a3e8 !important;
+}
+
+html[data-fixfandom="active"] .mw-parser-output [data-ff-contrast="dark"] {
+  color: #202122 !important;
+}
+
+html[data-fixfandom="active"] .mw-parser-output a[data-ff-contrast="dark"] {
+  color: #3366cc !important;
+}
+
+/* ==========================================================================
+   11. Responsive Adjustments
+   ========================================================================== */
+
+@media (max-width: 760px) {
+  html[data-fixfandom="active"] .ff-header-inner {
+    flex-wrap: wrap;
+    padding: 10px 14px;
+    gap: 10px;
+  }
+
+  html[data-fixfandom="active"] .ff-search-form {
+    order: 3;
+    flex-basis: 100%;
+    max-width: none;
+  }
+
+  html[data-fixfandom="active"] .resizable-container {
+    padding: 16px 14px 48px !important;
+  }
+
+  html[data-fixfandom="active"] .portable-infobox {
+    float: none !important;
+    width: 100% !important;
+    margin: 0 0 18px 0 !important;
+  }
+
+  html[data-fixfandom="active"] .ff-article-meta {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
