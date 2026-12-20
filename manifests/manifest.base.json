@@ -2,6 +2,7 @@
   "manifest_version": 3,
   "name": "Boring Wiki",
   "version": "1.0.0",
+  "author": "Siddhant Madhur",
   "homepage_url": "https://smadhur.dev",
   "description": "Strips ads, popups, autoplay videos, and bloat from *.fandom.com pages and transforms them into a clean Wikipedia-style reading experience.",
   "icons": {

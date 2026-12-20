@@ -1,8 +1,17 @@
 {
   "name": "boring-wiki",
   "version": "1.0.0",
-  "homepage": "https://smadhur.dev",
   "description": "Chrome and Firefox MV3 extension that strips ads, bloat, and popups from *.fandom.com and restyles wikis into a clean Wikipedia reading experience.",
+  "author": "Siddhant Madhur <support@reocelot.com> (https://smadhur.dev)",
+  "license": "MIT",
+  "homepage": "https://smadhur.dev",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/siddhantmadhur/boring-wiki.git"
+  },
+  "bugs": {
+    "url": "https://github.com/siddhantmadhur/boring-wiki/issues"
+  },
   "private": true,
   "type": "module",
   "scripts": {
