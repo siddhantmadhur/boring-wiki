@@ -280,6 +280,8 @@ html[data-fixfandom="active"] .resizable-container {
   max-width: 1460px !important;
   margin: 0 auto !important;
   padding: 24px 24px 64px !important;
+  top: 0 !important;
+  min-height: 0 !important;
   box-sizing: border-box !important;
   display: block !important;
 }
@@ -289,6 +291,8 @@ html[data-fixfandom="active"] .ff-layout-container {
   max-width: 100% !important;
   margin: 0 auto !important;
   padding: 0 !important;
+  top: 0 !important;
+  min-height: 0 !important;
   display: block !important;
   box-sizing: border-box !important;
 }

@@ -201,6 +201,7 @@ test('wikipedia shell mounts header, search, article tabs, sticky ToC, and tears
   assert.equal(document.querySelector('#ff-header'), null);
   assert.equal(document.querySelector('#ff-article-header'), null);
   assert.equal(document.querySelector('#ff-toc-sidebar'), null);
+  assert.equal(document.querySelector('[data-ff-ancestor="1"]'), null);
   assert.equal(document.documentElement.getAttribute('data-ff-mounted'), null);
   assert.equal(document.documentElement.getAttribute('data-ff-has-toc'), null);
 });
@@ -300,4 +301,36 @@ test('extractWikiMeta prefers real wiki name over tagline slogans like Wookieepe
 
   const meta = FixFandomShell.extractWikiMeta(document, location, FixFandomState);
   assert.equal(meta.wikiName, 'Wookieepedia');
+});
+
+test('dialog-guard suppresses anti-adblock confirm/alert prompts without blocking normal dialogs', () => {
+  const guardSrc = fs.readFileSync(path.join(rootDir, 'src/content/dialog-guard.js'), 'utf8');
+  const dom = new JSDOM(
+    '<!DOCTYPE html><html data-fixfandom="active"><body></body></html>',
+    { url: 'https://starwars.fandom.com/wiki/Main_Page', runScripts: 'outside-only' },
+  );
+
+  const calls = [];
+  dom.window.confirm = (msg) => {
+    calls.push(['confirm', msg]);
+    return true;
+  };
+  dom.window.alert = (msg) => {
+    calls.push(['alert', msg]);
+  };
+
+  dom.window.eval(guardSrc);
+
+  // Anti-adblock nag suppressed
+  assert.equal(dom.window.confirm('Please allow ads on this site. Click OK to learn more.'), false);
+  dom.window.alert('Please disable your ad blocker to continue.');
+  assert.equal(calls.length, 0);
+
+  // Normal dialogs pass through untouched
+  assert.equal(dom.window.confirm('Discard unsaved edits?'), true);
+  dom.window.alert('Saved successfully.');
+  assert.deepEqual(calls, [
+    ['confirm', 'Discard unsaved edits?'],
+    ['alert', 'Saved successfully.'],
+  ]);
 });

@@ -43,11 +43,16 @@ html[data-fixfandom="active"] .render-wiki-recommendations {
   display: none !important;
 }
 
-/* Ads, placeholders, and sponsored slots */
+/* Ads, placeholders, UAP takeovers, and sponsored slots */
 html[data-fixfandom="active"] .top-ads-container,
 html[data-fixfandom="active"] .bottom-ads-container,
 html[data-fixfandom="active"] .ad-slot-placeholder,
+html[data-fixfandom="active"] .page-background,
+html[data-fixfandom="active"] .uap-container,
 html[data-fixfandom="active"] .gpt-ad,
+html[data-fixfandom="active"] [class*="top-ads"],
+html[data-fixfandom="active"] [class*="leaderboard"],
+html[data-fixfandom="active"] [class*="ad-slot"],
 html[data-fixfandom="active"] [id^="incontent_"],
 html[data-fixfandom="active"] [id$="_leaderboard"],
 html[data-fixfandom="active"] [id$="_boxad"],
@@ -57,6 +62,10 @@ html[data-fixfandom="active"] [data-gpt-slot-params],
 html[data-fixfandom="active"] .ae-translatable-label,
 html[data-fixfandom="active"] .instant-suggestion {
   display: none !important;
+  height: 0 !important;
+  min-height: 0 !important;
+  margin: 0 !important;
+  padding: 0 !important;
 }
 
 /* Featured autoplay videos, JWPlayer, Connatix */
@@ -94,6 +103,9 @@ html[data-fixfandom="active"] .signin-modal,
 html[data-fixfandom="active"] #onetrust-consent-sdk,
 html[data-fixfandom="active"] .onetrust-pc-dark-filter,
 html[data-fixfandom="active"] .ot-sdk-container,
+html[data-fixfandom="active"] .fc-ab-root,
+html[data-fixfandom="active"] .fc-dialog-container,
+html[data-fixfandom="active"] .fc-dialog-overlay,
 html[data-fixfandom="active"] .age-gate,
 html[data-fixfandom="active"] [data-testid*="age-gate"] {
   display: none !important;
@@ -150,9 +162,25 @@ html[data-fixfandom="active"] .page-content {
 }
 
 html[data-fixfandom="active"] .main-container {
-  margin-left: 0 !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  top: 0 !important;
   width: 100% !important;
   min-width: 0 !important;
   max-width: 100% !important;
+  min-height: 0 !important;
+  border: 0 !important;
+}
+
+/* Collapse Fandom top spacers/UAP wrappers inside .main-container and .resizable-container
+   (Avoids hiding unknown direct children of <body> so anti-adblock canaries aren't tripped) */
+html[data-fixfandom="active"][data-ff-mounted="1"] [data-ff-ancestor="1"]:not(.ff-layout-container) > :not([data-ff-ancestor="1"]):not(.ff-layout-container) {
+  display: none !important;
+}
+
+html[data-fixfandom="active"][data-ff-mounted="1"] [data-ff-ancestor="1"]:not(.resizable-container):not(.ff-layout-container) {
+  margin: 0 !important;
   padding: 0 !important;
+  top: 0 !important;
+  min-height: 0 !important;
 }

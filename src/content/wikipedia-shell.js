@@ -7,6 +7,7 @@
   let injectedNodes = [];
   let layoutParentEl = null;
   let mainContainerEl = null;
+  let ancestorEls = [];
 
   function cleanText(text) {
     return (text || '').replace(/\s+/g, ' ').trim();
@@ -414,6 +415,15 @@
     layoutParent.classList?.add('ff-layout-container');
     mainContainer.classList?.add('ff-main-column');
 
+    // Mark the ancestor chain from layoutParent up to body so unknown Fandom UAP/ad spacers collapse cleanly
+    ancestorEls = [];
+    let cur = layoutParent;
+    while (cur && cur !== doc.body && cur.nodeType === 1) {
+      cur.setAttribute('data-ff-ancestor', '1');
+      ancestorEls.push(cur);
+      cur = cur.parentNode;
+    }
+
     if (headings.length >= 2) {
       const tocSidebar = buildTocSidebar(doc, headings);
       layoutParent.insertBefore(tocSidebar, mainContainer);
@@ -457,6 +467,10 @@
     injectedNodes = [];
     layoutParentEl?.classList?.remove('ff-layout-container');
     mainContainerEl?.classList?.remove('ff-main-column');
+    for (const el of ancestorEls) {
+      el.removeAttribute('data-ff-ancestor');
+    }
+    ancestorEls = [];
     layoutParentEl = null;
     mainContainerEl = null;
     if (doc?.documentElement) {

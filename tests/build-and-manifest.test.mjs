@@ -60,12 +60,15 @@ test('build produces valid Chrome and Firefox MV3 bundles', () => {
     required: ['none'],
   });
 
-  // Content scripts run at document_start to prevent FOUC
+  // Content scripts run at document_start to prevent FOUC (ISOLATED + MAIN dialog guard)
   for (const manifest of [chromeManifest, firefoxManifest]) {
-    assert.equal(manifest.content_scripts.length, 1);
+    assert.equal(manifest.content_scripts.length, 2);
     assert.equal(manifest.content_scripts[0].run_at, 'document_start');
     assert.ok(manifest.content_scripts[0].css.includes('content/styles/strip.css'));
     assert.ok(manifest.content_scripts[0].css.includes('content/styles/wikipedia.css'));
+    assert.equal(manifest.content_scripts[1].world, 'MAIN');
+    assert.equal(manifest.content_scripts[1].run_at, 'document_start');
+    assert.deepEqual(manifest.content_scripts[1].js, ['content/dialog-guard.js']);
   }
 });
 

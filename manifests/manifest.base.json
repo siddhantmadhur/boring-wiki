@@ -53,6 +53,16 @@
         "content/wikipedia-shell.js",
         "content/early.js"
       ]
+    },
+    {
+      "matches": [
+        "*://*.fandom.com/*"
+      ],
+      "run_at": "document_start",
+      "world": "MAIN",
+      "js": [
+        "content/dialog-guard.js"
+      ]
     }
   ]
 }
