@@ -14,6 +14,9 @@ const TARGETS = ['chrome', 'firefox'];
 function copyDir(from, to) {
   fs.mkdirSync(to, { recursive: true });
   for (const entry of fs.readdirSync(from, { withFileTypes: true })) {
+    if (entry.name === '.DS_Store' || entry.name.startsWith('._')) {
+      continue;
+    }
     const srcPath = path.join(from, entry.name);
     const dstPath = path.join(to, entry.name);
     if (entry.isDirectory()) {
@@ -82,7 +85,7 @@ function buildTarget(target, shouldPackage) {
     const ext = target === 'firefox' ? 'xpi' : 'zip';
     const archivePath = path.join(distDir, `boring-wiki-${target}.${ext}`);
     fs.rmSync(archivePath, { force: true });
-    execFileSync('zip', ['-r', '-q', archivePath, '.'], { cwd: outDir });
+    execFileSync('zip', ['-r', '-q', archivePath, '.', '-x', '*.DS_Store', '-x', '__MACOSX/*'], { cwd: outDir });
     console.log(`Packaged ${path.relative(rootDir, archivePath)}`);
   }
 

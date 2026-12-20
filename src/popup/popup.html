@@ -20,21 +20,10 @@
       <div class="control-row">
         <div class="control-text">
           <div class="control-label">Enable Boring Wiki</div>
-          <div class="control-sub">Applies to *.fandom.com pages</div>
+          <div class="control-sub">Applies to all *.fandom.com pages</div>
         </div>
-        <label class="switch" aria-label="Enable Boring Wiki globally">
+        <label class="switch" aria-label="Enable Boring Wiki">
           <input type="checkbox" id="global-toggle">
-          <span class="slider"></span>
-        </label>
-      </div>
-
-      <div id="wiki-section" class="control-row wiki-row" hidden>
-        <div class="control-text">
-          <div class="control-label" id="wiki-host-label">wiki.fandom.com</div>
-          <div class="control-sub" id="wiki-status-sub">Active on this wiki</div>
-        </div>
-        <label class="switch" aria-label="Enable Boring Wiki on current wiki">
-          <input type="checkbox" id="wiki-toggle">
           <span class="slider"></span>
         </label>
       </div>
@@ -48,11 +37,6 @@
         </div>
       </div>
     </main>
-
-    <footer id="bypass-footer" class="popup-footer" hidden>
-      <span id="bypass-count" class="bypass-count">0 wikis bypassed</span>
-      <button type="button" id="clear-bypasses" class="link-btn">Reset</button>
-    </footer>
   </div>
 
   <script src="../shared/compat.js"></script>

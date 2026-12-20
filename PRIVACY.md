@@ -12,20 +12,18 @@ Boring Wiki does not collect, sell, or transmit personal data, browsing history,
 
 ## Local Storage
 
-Boring Wiki uses `storage.local` on your device to save three settings:
+Boring Wiki uses `storage.local` on your device to save two settings:
 
 - `enabled`: whether the extension is turned on or paused
 - `theme`: your chosen theme (`light`, `auto`, or `dark`)
-- `disabledWikis`: any `*.fandom.com` subdomains where you turned the extension off
 
 It also caches your enabled state and theme in `sessionStorage` on visited `*.fandom.com` pages so pages do not flash unstyled while loading. None of this data leaves your browser.
 
 ## Permissions
 
-- **`storage`**: Saves the three local preferences listed above.
-- **`declarativeNetRequest`**: Blocks ad, tracker, and autoplay video requests on `*.fandom.com` using static rules bundled with the extension, plus local allow rules when you bypass a specific wiki.
-- **`activeTab`**: Reads the current tab's hostname when you click the toolbar icon so the popup can show a toggle for that wiki.
-- **Host access (`*://*.fandom.com/*`)**: Applies the stylesheet and layout cleanup on `*.fandom.com` pages. Boring Wiki does not run on any other site.
+- **`storage`**: Saves the two local preferences listed above.
+- **`declarativeNetRequest`**: Blocks ad, tracker, and autoplay video requests on `*.fandom.com` using static rules bundled with the extension.
+- **Content scripts (`*://*.fandom.com/*`)**: Applies the stylesheet and layout cleanup on `*.fandom.com` pages. Boring Wiki does not run on any other site and does not request `tabs`, `activeTab`, or `host_permissions`.
 
 ## Third-Party Services
 

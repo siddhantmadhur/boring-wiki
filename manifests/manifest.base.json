@@ -12,11 +12,7 @@
   },
   "permissions": [
     "storage",
-    "declarativeNetRequest",
-    "activeTab"
-  ],
-  "host_permissions": [
-    "*://*.fandom.com/*"
+    "declarativeNetRequest"
   ],
   "action": {
     "default_title": "Boring Wiki",

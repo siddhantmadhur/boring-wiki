@@ -33,7 +33,7 @@ test('build produces valid Chrome and Firefox MV3 bundles', () => {
   const chromeManifest = JSON.parse(fs.readFileSync(path.join(distDir, 'chrome/manifest.json'), 'utf8'));
   const firefoxManifest = JSON.parse(fs.readFileSync(path.join(distDir, 'firefox/manifest.json'), 'utf8'));
 
-  // Chrome MV3 assertions
+  // Chrome MV3 assertions (minimal permissions: storage + declarativeNetRequest only)
   assert.equal(chromeManifest.manifest_version, 3);
   assert.equal(chromeManifest.name, 'Boring Wiki');
   assert.ok(chromeManifest.description.length <= 132, 'Chrome Web Store caps description at 132 chars');
@@ -42,12 +42,15 @@ test('build produces valid Chrome and Firefox MV3 bundles', () => {
   assert.equal(chromeManifest.background.service_worker, 'background.js');
   assert.equal(chromeManifest.background.scripts, undefined);
   assert.equal(chromeManifest.browser_specific_settings, undefined);
-  assert.deepEqual(chromeManifest.host_permissions, ['*://*.fandom.com/*']);
+  assert.deepEqual(chromeManifest.permissions, ['storage', 'declarativeNetRequest']);
+  assert.equal(chromeManifest.host_permissions, undefined);
 
   // Firefox MV3 assertions
   assert.equal(firefoxManifest.manifest_version, 3);
   assert.equal(firefoxManifest.name, 'Boring Wiki');
   assert.equal(firefoxManifest.homepage_url, 'https://smadhur.dev');
+  assert.deepEqual(firefoxManifest.permissions, ['storage', 'declarativeNetRequest']);
+  assert.equal(firefoxManifest.host_permissions, undefined);
   assert.deepEqual(firefoxManifest.background.scripts, [
     'shared/compat.js',
     'shared/state.js',
@@ -71,6 +74,18 @@ test('build produces valid Chrome and Firefox MV3 bundles', () => {
     assert.equal(manifest.content_scripts[1].run_at, 'document_start');
     assert.deepEqual(manifest.content_scripts[1].js, ['content/dialog-guard.js']);
   }
+
+  // Verify no macOS .DS_Store files leaked into dist bundles
+  function assertNoJunkFiles(dir) {
+    for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
+      assert.notEqual(entry.name, '.DS_Store', `Found .DS_Store in ${dir}`);
+      if (entry.isDirectory()) {
+        assertNoJunkFiles(path.join(dir, entry.name));
+      }
+    }
+  }
+  assertNoJunkFiles(path.join(distDir, 'chrome'));
+  assertNoJunkFiles(path.join(distDir, 'firefox'));
 });
 
 test('DNR bloat_rules.json is valid and strictly scoped to fandom.com', () => {

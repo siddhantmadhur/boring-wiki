@@ -4,7 +4,6 @@
   const DEFAULT_SETTINGS = Object.freeze({
     enabled: true,
     theme: 'light', // 'light' | 'auto' | 'dark'
-    disabledWikis: [],
   });
 
   const VALID_THEMES = new Set(['auto', 'light', 'dark']);
@@ -22,7 +21,6 @@
     const host = normalizeHostname(hostname);
     if (!host || !host.endsWith('.fandom.com')) return false;
     if (EXCLUDED_HOSTS.has(host)) return false;
-    // Ensure there is a non-empty subdomain before .fandom.com
     const sub = host.slice(0, -'.fandom.com'.length);
     return sub.length > 0 && !sub.endsWith('.');
   }
@@ -31,17 +29,7 @@
     const src = raw && typeof raw === 'object' ? raw : {};
     const enabled = typeof src.enabled === 'boolean' ? src.enabled : DEFAULT_SETTINGS.enabled;
     const theme = VALID_THEMES.has(src.theme) ? src.theme : DEFAULT_SETTINGS.theme;
-    const rawList = Array.isArray(src.disabledWikis) ? src.disabledWikis : [];
-    const seen = new Set();
-    const disabledWikis = [];
-    for (const item of rawList) {
-      const host = normalizeHostname(item);
-      if (isFandomWikiHost(host) && !seen.has(host)) {
-        seen.add(host);
-        disabledWikis.push(host);
-      }
-    }
-    return { enabled, theme, disabledWikis };
+    return { enabled, theme };
   }
 
   function shouldAutoBypassUrl(urlString) {
@@ -69,12 +57,6 @@
     return false;
   }
 
-  function isWikiBypassed(settings, hostname) {
-    const normalized = normalizeSettings(settings);
-    const host = normalizeHostname(hostname);
-    return normalized.disabledWikis.includes(host);
-  }
-
   function isActiveForUrl(settings, urlString) {
     const normalized = normalizeSettings(settings);
     if (!normalized.enabled) return false;
@@ -88,24 +70,7 @@
 
     if (!isFandomWikiHost(parsed.hostname)) return false;
     if (shouldAutoBypassUrl(urlString)) return false;
-    if (isWikiBypassed(normalized, parsed.hostname)) return false;
     return true;
-  }
-
-  function toggleWikiBypass(settings, hostname) {
-    const normalized = normalizeSettings(settings);
-    const host = normalizeHostname(hostname);
-    if (!isFandomWikiHost(host)) return normalized;
-
-    const exists = normalized.disabledWikis.includes(host);
-    const disabledWikis = exists
-      ? normalized.disabledWikis.filter((h) => h !== host)
-      : [...normalized.disabledWikis, host].sort();
-
-    return {
-      ...normalized,
-      disabledWikis,
-    };
   }
 
   function formatWikiNameFromHost(hostname) {
@@ -126,9 +91,7 @@
     isFandomWikiHost,
     normalizeSettings,
     shouldAutoBypassUrl,
-    isWikiBypassed,
     isActiveForUrl,
-    toggleWikiBypass,
     formatWikiNameFromHost,
   };
 })(globalThis);

@@ -7,8 +7,8 @@ A Chrome and Firefox (Manifest V3) extension that strips ads, popups, autoplay v
 - **Blocks Fandom bloat at the network level**: Uses `declarativeNetRequest` rules scoped strictly to `fandom.com` to block ad networks, trackers, and autoplay video players (JWPlayer, Connatix).
 - **Wikipedia-style layout**: Centered article column, sticky left Table of Contents on desktop, top wiki search bar (`/` to focus), and clean styling for infoboxes, tables, and categories.
 - **Light theme by default (+ Auto & Dark)**: Defaults to Light mode so custom Fandom inline text colors stay legible, with automatic WCAG contrast repair for hardcoded dark boxes and custom themes.
-- **Reversible toggles**: Turn off globally or bypass individual wikis from the toolbar popup (or the `Original` button in the header). Article editor and login pages (`?action=edit`, `?veaction=edit`, `/wiki/Special:UserLogin`) bypass automatically.
-- **Zero tracking**: No analytics, no remote code, and settings stay in local browser storage.
+- **Reversible toggle**: Turn Boring Wiki on or off across all `*.fandom.com` pages from the toolbar popup (or the `Original` button in the header). Article editor and login pages (`?action=edit`, `?veaction=edit`, `/wiki/Special:UserLogin`) bypass automatically.
+- **Minimal permissions & zero tracking**: Only requests `storage` and `declarativeNetRequest` (no `tabs`, `activeTab`, or `host_permissions`). No analytics or remote code.
 
 ## Build & Test
 

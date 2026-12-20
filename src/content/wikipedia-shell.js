@@ -233,7 +233,7 @@
     bypassBtn.type = 'button';
     bypassBtn.className = 'ff-bypass-btn';
     bypassBtn.textContent = 'Original';
-    bypassBtn.title = 'Disable Boring Wiki on this wiki';
+    bypassBtn.title = 'Disable Boring Wiki';
     bypassBtn.addEventListener('click', () => {
       if (typeof onBypassWiki === 'function') {
         onBypassWiki();

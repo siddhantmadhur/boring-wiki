@@ -64,7 +64,7 @@ What stays and gets cleaned up:
 - Light theme by default to match custom wiki text colors, with Auto and Dark options in the popup
 - Automatic contrast fixes for hardcoded dark boxes and custom wiki styling
 - Interactive wiki elements (tabbers, collapsibles, sortable tables, image lightboxes) keep working
-- Global on/off switch, per-wiki disable toggle, and automatic bypass on article edit and login pages
+- Global on/off switch and automatic bypass on article edit and login pages
 
 Privacy:
 Boring Wiki collects no data and loads no remote code. Preferences stay in local browser storage.
@@ -75,7 +75,7 @@ Note: Boring Wiki is an independent project and is not affiliated with Fandom, I
 ```
 
 ### Categories
-- **Chrome Web Store:** `Workflow & Planning` (or `Productivity`)
+- **Chrome Web Store:** `Functionality & UI`
 - **Firefox AMO:** `Appearance`, `Games & Entertainment`, `Privacy & Security`
 - **Language:** `English`
 
@@ -85,8 +85,9 @@ Note: Boring Wiki is an independent project and is not affiliated with Fandom, I
   1. `store-assets/screenshot-1-light.png`
   2. `store-assets/screenshot-2-before-after.png`
   3. `store-assets/screenshot-3-dark-popup.png`
-- **Small Promo Tile (`440x280`, Chrome Web Store):**
-  - `store-assets/promo-small-440x280.png`
+- **Promo Tiles (Chrome Web Store):**
+  - Small (`440x280`): `store-assets/promo-small-440x280.png`
+  - Marquee (`1400x560`): `store-assets/promo-marquee-1400x560.png`
 
 ---
 
@@ -114,22 +115,12 @@ Dashboard: https://chrome.google.com/webstore/devconsole
 
    - **`storage` Justification:**
      ```text
-     Stores local user settings (enabled state, theme choice, and bypassed *.fandom.com hostnames) in chrome.storage.local.
+     Stores local user settings (global enabled state and Light/Auto/Dark theme preference) in chrome.storage.local.
      ```
 
    - **`declarativeNetRequest` Justification:**
      ```text
-     Blocks ad, tracker, and autoplay video requests on *.fandom.com via bundled static rules, and adds dynamic allow rules when a user disables the extension on a specific wiki.
-     ```
-
-   - **`activeTab` Justification:**
-     ```text
-     Reads the active tab's hostname when the user opens the toolbar popup so the popup can offer a per-wiki toggle for the currently open *.fandom.com site.
-     ```
-
-   - **Host Permission (`*://*.fandom.com/*`) Justification:**
-     ```text
-     Needed to inject stylesheets and DOM cleanup scripts on *.fandom.com pages and scope declarativeNetRequest rules to Fandom domains. The extension does not run on other websites.
+     Blocks ad exchanges, trackers, and autoplay video requests strictly on *.fandom.com initiator domains using bundled static rules.
      ```
 
    - **Remote code:** Select **No, I am not using remote code.**
@@ -142,7 +133,7 @@ Dashboard: https://chrome.google.com/webstore/devconsole
    - Public, Free, All regions.
    - **Reviewer instructions:**
      ```text
-     Open any *.fandom.com wiki article (for example https://elderscrolls.fandom.com/wiki/Whiterun or https://starwars.fandom.com/wiki/Luke_Skywalker). Ads, sidebars, autoplay videos, and sign-in popups are hidden and the article renders in a Wikipedia-style layout. Click the Boring Wiki icon in the toolbar to test the global toggle, per-wiki bypass, and Light/Auto/Dark themes. Clicking Edit on an article bypasses the extension automatically. No login required.
+     Open any *.fandom.com wiki article (for example https://elderscrolls.fandom.com/wiki/Whiterun or https://starwars.fandom.com/wiki/Luke_Skywalker). Ads, sidebars, autoplay videos, and sign-in popups are hidden and the article renders in a Wikipedia-style layout. Click the Boring Wiki icon in the toolbar to test the global toggle and Light/Auto/Dark themes. Clicking Edit on an article bypasses the extension automatically. No login required.
      ```
 6. Click **Submit for Review**.
 
@@ -167,7 +158,7 @@ Dashboard: https://addons.mozilla.org/developers/
    - **Screenshots:** Upload the three `1280x800` PNGs from `store-assets/`.
 5. **Notes for Reviewers:**
    ```text
-   Boring Wiki strips ads, autoplay videos, sidebars, and popups on *.fandom.com and applies a Wikipedia-style reading layout. All JS and CSS in the package is unminified vanilla source with no bundler or transpiler. Visit any *.fandom.com article (such as https://elderscrolls.fandom.com/wiki/Whiterun) and click the toolbar icon to test global toggle, per-wiki bypass, and theme switching.
+   Boring Wiki strips ads, autoplay videos, sidebars, and popups on *.fandom.com and applies a Wikipedia-style reading layout. All JS and CSS in the package is unminified vanilla source with no bundler or transpiler. Visit any *.fandom.com article (such as https://elderscrolls.fandom.com/wiki/Whiterun) and click the toolbar icon to test the global toggle and theme switching.
    ```
 6. Click **Submit Version**.
 

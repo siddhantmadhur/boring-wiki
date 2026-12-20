@@ -43,37 +43,25 @@ test('shouldAutoBypassUrl bypasses editor and login routes', () => {
   assert.equal(state.shouldAutoBypassUrl('https://minecraft.fandom.com/wiki/Special:Search?query=creeper'), false);
 });
 
-test('isActiveForUrl respects global toggle, per-wiki bypass, and auto-bypass', () => {
-  const base = { enabled: true, theme: 'auto', disabledWikis: ['minecraft.fandom.com'] };
+test('isActiveForUrl respects global toggle and editor/login auto-bypass', () => {
+  const active = { enabled: true, theme: 'light' };
 
-  assert.equal(state.isActiveForUrl(base, 'https://elderscrolls.fandom.com/wiki/Skyrim'), true);
-  assert.equal(state.isActiveForUrl(base, 'https://minecraft.fandom.com/wiki/Creeper'), false);
-  assert.equal(state.isActiveForUrl(base, 'https://elderscrolls.fandom.com/wiki/Skyrim?action=edit'), false);
-  assert.equal(state.isActiveForUrl(base, 'https://www.fandom.com/articles/news'), false);
+  assert.equal(state.isActiveForUrl(active, 'https://elderscrolls.fandom.com/wiki/Skyrim'), true);
+  assert.equal(state.isActiveForUrl(active, 'https://minecraft.fandom.com/wiki/Creeper'), true);
+  assert.equal(state.isActiveForUrl(active, 'https://elderscrolls.fandom.com/wiki/Skyrim?action=edit'), false);
+  assert.equal(state.isActiveForUrl(active, 'https://www.fandom.com/articles/news'), false);
 
-  const disabled = { ...base, enabled: false };
+  const disabled = { enabled: false, theme: 'light' };
   assert.equal(state.isActiveForUrl(disabled, 'https://elderscrolls.fandom.com/wiki/Skyrim'), false);
 });
 
-test('toggleWikiBypass adds and removes wiki hostnames cleanly', () => {
-  const s1 = state.toggleWikiBypass(state.DEFAULT_SETTINGS, 'Minecraft.Fandom.com');
-  assert.deepEqual([...s1.disabledWikis], ['minecraft.fandom.com']);
-
-  const s2 = state.toggleWikiBypass(s1, 'elderscrolls.fandom.com');
-  assert.deepEqual([...s2.disabledWikis], ['elderscrolls.fandom.com', 'minecraft.fandom.com']);
-
-  const s3 = state.toggleWikiBypass(s2, 'minecraft.fandom.com');
-  assert.deepEqual([...s3.disabledWikis], ['elderscrolls.fandom.com']);
-});
-
-test('normalizeSettings sanitizes invalid theme and duplicate/non-fandom hosts', () => {
+test('normalizeSettings sanitizes invalid theme and defaults to light', () => {
   const clean = state.normalizeSettings({
     enabled: true,
     theme: 'neon-pink',
-    disabledWikis: ['minecraft.fandom.com', 'MINECRAFT.fandom.com', 'evil.example.com', 'www.fandom.com'],
   });
+  assert.equal(clean.enabled, true);
   assert.equal(clean.theme, 'light');
-  assert.deepEqual([...clean.disabledWikis], ['minecraft.fandom.com']);
 });
 
 test('formatWikiNameFromHost creates clean fallback title', () => {

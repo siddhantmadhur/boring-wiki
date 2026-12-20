@@ -44,12 +44,12 @@
     }
   }
 
-  async function bypassCurrentWiki() {
-    const next = state.toggleWikiBypass(currentSettings, loc.hostname);
+  async function disableGlobally() {
+    const next = { ...currentSettings, enabled: false };
     currentSettings = next;
     applyState(next);
     if (compat) {
-      await compat.storageSet({ disabledWikis: next.disabledWikis });
+      await compat.storageSet({ enabled: false });
     }
   }
 
@@ -62,7 +62,7 @@
         doc,
         location: loc,
         stateHelper: state,
-        onBypassWiki: bypassCurrentWiki,
+        onBypassWiki: disableGlobally,
       });
       if (!didMount) {
         // Not a MediaWiki content page (e.g. error/redirect/hub); revert cleanly
@@ -145,7 +145,6 @@
         const updated = { ...currentSettings };
         if (changes.enabled) updated.enabled = changes.enabled.newValue;
         if (changes.theme) updated.theme = changes.theme.newValue;
-        if (changes.disabledWikis) updated.disabledWikis = changes.disabledWikis.newValue;
         applyState(updated);
       });
     }
